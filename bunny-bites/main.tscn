@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://d126fe6h8vcy8"]
+
+[ext_resource type="Script" uid="uid://1eksidpol8jt" path="res://arena.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://hnrvvnr17sq0" path="res://scenes/bunny.tscn" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://b0mvxm1w1a8pu" path="res://assets/environment/Tiles.png" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://cotpsc1e0k7x2" path="res://assets/background/Background.png" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://cjeii1l24ow5q" path="res://assets/props/Bintang.png" id="3_5vw27"]
+[ext_resource type="Texture2D" uid="uid://c5bg84orolo54" path="res://assets/props/Lubang.png" id="4_kek77"]
+[ext_resource type="Texture2D" uid="uid://bdxdb60e87xag" path="res://assets/props/KubanganAir.png" id="5_4c57u"]
+[ext_resource type="Texture2D" uid="uid://crxrs64q3qga2" path="res://assets/props/Wortel.png" id="6_efxa6"]
+[ext_resource type="Script" uid="uid://bvs53co20wy4b" path="res://scripts/hud.gd" id="9_kek77"]
+
+[node name="Main" type="Node2D" unique_id=126580572]
+
+[node name="Arena" type="Node2D" parent="." unique_id=732090675]
+script = ExtResource("1_ig7tw")
+
+[node name="Tiles" type="Sprite2D" parent="Arena" unique_id=436153592]
+position = Vector2(360, 360)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("2_h2yge")
+
+[node name="Props" type="Node2D" parent="Arena" unique_id=627725183]
+
+[node name="Star1" type="Sprite2D" parent="Arena/Props" unique_id=711209629]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_5vw27")
+
+[node name="Star2" type="Sprite2D" parent="Arena/Props" unique_id=682012622]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_5vw27")
+
+[node name="Star3" type="Sprite2D" parent="Arena/Props" unique_id=1744822901]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_5vw27")
+
+[node name="Hole" type="Sprite2D" parent="Arena/Props" unique_id=2019137094]
+scale = Vector2(0.055, 0.055)
+texture = ExtResource("4_kek77")
+
+[node name="WaterHole" type="Sprite2D" parent="Arena/Props" unique_id=1292152942]
+scale = Vector2(0.055, 0.055)
+texture = ExtResource("5_4c57u")
+
+[node name="Carrot" type="Sprite2D" parent="Arena/Props" unique_id=1242045025]
+scale = Vector2(0.11, 0.11)
+texture = ExtResource("6_efxa6")
+
+[node name="Bunny" parent="Arena" unique_id=288924316 instance=ExtResource("2_1bvp3")]
+position = Vector2(575, 500)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=785663188]
+z_index = -10
+position = Vector2(640, 360)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("3_1bvp3")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=14542544]
+script = ExtResource("9_kek77")

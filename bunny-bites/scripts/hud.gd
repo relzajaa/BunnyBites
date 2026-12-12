@@ -1,0 +1,646 @@
+extends CanvasLayer
+
+# ==========================================
+# 1. ASSET TOMBOL
+# ==========================================
+
+const ICON_START = preload(
+    "res://assets/props/IkonMulai.png"
+)
+
+const ICON_LEFT = preload(
+    "res://assets/props/IkonKiri.png"
+)
+
+const ICON_FORWARD = preload(
+    "res://assets/props/IkonMaju.png"
+)
+
+const ICON_RIGHT = preload(
+    "res://assets/props/IkonKanan.png"
+)
+
+
+# ==========================================
+# 2. PENGATURAN HUD
+# ==========================================
+
+const MAX_COMMANDS = 7
+
+var commands: Array[String] = []
+
+var slot_buttons: Array[Button] = []
+var control_buttons: Array[BaseButton] = []
+
+var is_program_running = false
+
+var arena: Node
+var ui_root: Control
+
+var star_value_label: Label
+var life_value_label: Label
+
+var clear_button: Button
+
+
+# ==========================================
+# 3. INITIALIZATION
+# ==========================================
+
+func _ready() -> void:
+
+	layer = 10
+
+	arena = get_parent().get_node_or_null("Arena")
+
+	if arena == null:
+		push_error("Node Arena tidak ditemukan!")
+		return
+
+	build_interface()
+	refresh_status()
+
+
+# ==========================================
+# 4. MEMBUAT STYLE PANEL
+# ==========================================
+
+func make_style(
+	bg_color: Color,
+	border_color: Color,
+	radius: int = 14
+) -> StyleBoxFlat:
+
+	var style = StyleBoxFlat.new()
+
+	style.bg_color = bg_color
+	style.border_color = border_color
+
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(radius)
+
+	return style
+
+
+# ==========================================
+# 5. ROOT UI
+# ==========================================
+
+func build_interface() -> void:
+
+	ui_root = Control.new()
+	ui_root.name = "HUDRoot"
+
+	ui_root.set_anchors_and_offsets_preset(
+		Control.PRESET_FULL_RECT
+	)
+
+	ui_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	add_child(ui_root)
+
+	build_top_bar()
+	build_command_panel()
+	build_control_panel()
+
+
+# ==========================================
+# 6. MEMBUAT PANEL
+# ==========================================
+
+func create_panel(
+	parent: Control,
+	panel_position: Vector2,
+	panel_size: Vector2
+) -> Panel:
+
+	var panel = Panel.new()
+
+	panel.position = panel_position
+	panel.size = panel_size
+
+	panel.add_theme_stylebox_override(
+		"panel",
+		make_style(
+			Color("#FFF0D2"),
+			Color("#985522"),
+			17
+		)
+	)
+
+	parent.add_child(panel)
+
+	return panel
+
+
+# ==========================================
+# 7. MEMBUAT LABEL
+# ==========================================
+
+func create_label(
+	parent: Control,
+	text_value: String,
+	label_position: Vector2,
+	label_size: Vector2,
+	font_size: int
+) -> Label:
+
+	var label = Label.new()
+
+	label.text = text_value
+	label.position = label_position
+	label.size = label_size
+
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
+	label.add_theme_font_size_override(
+		"font_size",
+		font_size
+	)
+
+	label.add_theme_color_override(
+		"font_color",
+		Color("#75431F")
+	)
+
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	parent.add_child(label)
+
+	return label
+
+
+# ==========================================
+# 8. TOP BAR
+# ==========================================
+
+func build_top_bar() -> void:
+
+	# LEVEL
+	var level_panel = create_panel(
+		ui_root,
+		Vector2(40, 20),
+		Vector2(105, 55)
+	)
+
+	create_label(
+		level_panel,
+		"Lv. 1",
+		Vector2.ZERO,
+		Vector2(105, 55),
+		25
+	)
+
+
+	# BINTANG
+	var star_panel = create_panel(
+		ui_root,
+		Vector2(155, 20),
+		Vector2(140, 55)
+	)
+
+	var star_icon = create_label(
+		star_panel,
+		"★",
+		Vector2(5, 0),
+		Vector2(45, 55),
+		32
+	)
+
+	star_icon.add_theme_color_override(
+		"font_color",
+		Color("#F5B52E")
+	)
+
+	star_value_label = create_label(
+		star_panel,
+		"0/3",
+		Vector2(50, 0),
+		Vector2(85, 55),
+		23
+	)
+
+
+	# NYAWA
+	var life_panel = create_panel(
+		ui_root,
+		Vector2(305, 20),
+		Vector2(140, 55)
+	)
+
+	var heart_icon = create_label(
+		life_panel,
+		"♥",
+		Vector2(5, 0),
+		Vector2(45, 55),
+		32
+	)
+
+	heart_icon.add_theme_color_override(
+		"font_color",
+		Color("#E84F68")
+	)
+
+	life_value_label = create_label(
+		life_panel,
+		"3/3",
+		Vector2(50, 0),
+		Vector2(85, 55),
+		23
+	)
+
+
+# ==========================================
+# 9. PANEL SUSUN PERINTAH
+# ==========================================
+
+func build_command_panel() -> void:
+
+	var panel = create_panel(
+		ui_root,
+		Vector2(700, 120),
+		Vector2(260, 480)
+	)
+
+	create_label(
+		panel,
+		"SUSUN PERINTAH",
+		Vector2(10, 8),
+		Vector2(240, 38),
+		22
+	)
+
+
+	# Membuat 7 slot interaktif
+	for i in range(MAX_COMMANDS):
+
+		var slot = Button.new()
+
+		slot.position = Vector2(
+			16,
+			55 + (i * 57)
+		)
+
+		slot.size = Vector2(228, 45)
+
+		slot.text = "Letakkan di sini"
+
+		slot.add_theme_font_size_override(
+			"font_size",
+			16
+		)
+
+		slot.add_theme_color_override(
+			"font_color",
+			Color("#75431F")
+		)
+
+		slot.add_theme_color_override(
+			"font_hover_color",
+			Color("#A65B26")
+		)
+
+		slot.add_theme_stylebox_override(
+			"normal",
+			make_style(
+				Color("#FFF9E9"),
+				Color("#C78B45"),
+				12
+			)
+		)
+
+		slot.add_theme_stylebox_override(
+			"hover",
+			make_style(
+				Color("#FFE5B7"),
+				Color("#A76A32"),
+				12
+			)
+		)
+
+		slot.add_theme_stylebox_override(
+			"pressed",
+			make_style(
+				Color("#F5D49E"),
+				Color("#A76A32"),
+				12
+			)
+		)
+
+		slot.focus_mode = Control.FOCUS_NONE
+
+		# Klik slot untuk menghapus perintahnya
+		slot.pressed.connect(
+			_remove_command_at.bind(i)
+		)
+
+		panel.add_child(slot)
+
+		slot_buttons.append(slot)
+
+
+# ==========================================
+# 10. MEMBUAT TOMBOL GAMBAR
+# ==========================================
+
+func create_texture_button(
+	texture: Texture2D,
+	button_position: Vector2,
+	button_size: Vector2,
+	callback: Callable
+) -> TextureButton:
+
+	var button = TextureButton.new()
+
+	button.texture_normal = texture
+	button.texture_hover = texture
+	button.texture_pressed = texture
+
+	button.ignore_texture_size = true
+
+	button.stretch_mode = (
+		TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	)
+
+	button.position = button_position
+	button.size = button_size
+
+	button.focus_mode = Control.FOCUS_NONE
+
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+	button.pressed.connect(callback)
+
+	ui_root.add_child(button)
+
+	control_buttons.append(button)
+
+	return button
+
+
+# ==========================================
+# 11. PANEL KONTROL
+# ==========================================
+
+func build_control_panel() -> void:
+
+	create_panel(
+		ui_root,
+		Vector2(980, 170),
+		Vector2(250, 405)
+	)
+
+	# MULAI
+	create_texture_button(
+		ICON_START,
+		Vector2(995, 183),
+		Vector2(220, 72),
+		_run_program
+	)
+
+	# KIRI
+	create_texture_button(
+		ICON_LEFT,
+		Vector2(995, 263),
+		Vector2(220, 68),
+		_add_left
+	)
+
+	# MAJU
+	create_texture_button(
+		ICON_FORWARD,
+		Vector2(995, 339),
+		Vector2(220, 68),
+		_add_forward
+	)
+
+	# KANAN
+	create_texture_button(
+		ICON_RIGHT,
+		Vector2(995, 415),
+		Vector2(220, 68),
+		_add_right
+	)
+
+
+	# KOSONGKAN PERINTAH
+	clear_button = Button.new()
+
+	clear_button.text = "KOSONGKAN PERINTAH"
+
+	clear_button.position = Vector2(1005, 496)
+	clear_button.size = Vector2(210, 43)
+
+	clear_button.add_theme_font_size_override(
+		"font_size",
+		15
+	)
+
+	clear_button.add_theme_stylebox_override(
+		"normal",
+		make_style(
+			Color("#A77B56"),
+			Color("#845C3F"),
+			8
+		)
+	)
+
+	clear_button.add_theme_stylebox_override(
+		"hover",
+		make_style(
+			Color("#8F6342"),
+			Color("#70482E"),
+			8
+		)
+	)
+
+	clear_button.add_theme_color_override(
+		"font_color",
+		Color.WHITE
+	)
+
+	clear_button.pressed.connect(
+		_clear_commands
+	)
+
+	ui_root.add_child(clear_button)
+
+
+# ==========================================
+# 12. MENAMBAHKAN PERINTAH
+# ==========================================
+
+func _add_left() -> void:
+
+	add_command("KIRI")
+
+
+func _add_forward() -> void:
+
+	add_command("MAJU")
+
+
+func _add_right() -> void:
+
+	add_command("KANAN")
+
+
+func add_command(command: String) -> void:
+
+	if is_program_running:
+		return
+
+	if arena.game_over or arena.level_completed:
+		return
+
+	if commands.size() >= MAX_COMMANDS:
+
+		print("Slot perintah sudah penuh!")
+		return
+
+	commands.append(command)
+
+	update_command_slots()
+
+	print("Perintah ditambahkan: ", command)
+
+
+# ==========================================
+# 13. MENGHAPUS PERINTAH TERTENTU
+# ==========================================
+
+func _remove_command_at(index: int) -> void:
+
+	if is_program_running:
+		return
+
+	if index < 0 or index >= commands.size():
+		return
+
+	var removed_command = commands[index]
+
+	commands.remove_at(index)
+
+	update_command_slots()
+
+	print("Perintah dihapus: ", removed_command)
+
+
+# ==========================================
+# 14. MEMPERBARUI SLOT
+# ==========================================
+
+func update_command_slots() -> void:
+
+	for i in range(MAX_COMMANDS):
+
+		if i < commands.size():
+
+			slot_buttons[i].text = (
+				str(i + 1) + ".   " + commands[i]
+			)
+
+		else:
+
+			slot_buttons[i].text = "Letakkan di sini"
+
+
+# ==========================================
+# 15. MENJALANKAN ALGORITMA
+# ==========================================
+
+func _run_program() -> void:
+
+	if is_program_running:
+		return
+
+	if arena.game_over or arena.level_completed:
+		return
+
+	if commands.is_empty():
+
+		print("Masukkan perintah terlebih dahulu!")
+		return
+
+	is_program_running = true
+
+	set_buttons_disabled(true)
+
+	print("================================")
+	print("       PROGRAM DIMULAI")
+	print("================================")
+
+	for command in commands:
+
+		if arena.game_over or arena.level_completed:
+			break
+
+		await arena.move_command(command)
+
+		refresh_status()
+
+	print("Program selesai!")
+
+	is_program_running = false
+
+	var finished = (
+		arena.game_over
+		or arena.level_completed
+	)
+
+	set_buttons_disabled(finished)
+
+	refresh_status()
+
+
+# ==========================================
+# 16. MENONAKTIFKAN TOMBOL SAAT EKSEKUSI
+# ==========================================
+
+func set_buttons_disabled(disabled: bool) -> void:
+
+	for button in control_buttons:
+		button.disabled = disabled
+
+	for slot in slot_buttons:
+		slot.disabled = disabled
+
+	clear_button.disabled = disabled
+
+
+# ==========================================
+# 17. MENGHAPUS SEMUA PERINTAH
+# ==========================================
+
+func _clear_commands() -> void:
+
+	if is_program_running:
+		return
+	
+	if arena.game_over or arena.level_completed:
+		return
+
+	commands.clear()
+
+	update_command_slots()
+
+	print("Semua perintah berhasil dihapus!")
+
+
+# ==========================================
+# 18. MEMPERBARUI STATUS HUD
+# ==========================================
+
+func refresh_status() -> void:
+
+	if arena == null:
+		return
+
+	star_value_label.text = (
+		str(arena.collected_stars) + "/3"
+	)
+
+	life_value_label.text = (
+		str(arena.lives) + "/3"
+	)
