@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bclk1bwrv53rn"]
+
+[ext_resource type="Texture2D" uid="uid://cotpsc1e0k7x2" path="res://assets/background/Background.png" id="1_7vrkn"]
+[ext_resource type="Script" uid="uid://b3cof7suxqm6l" path="res://main_menu.gd" id="1_dy7ct"]
+[ext_resource type="PackedScene" uid="uid://d126fe6h8vcy8" path="res://main.tscn" id="2_0o4t1"]
+[ext_resource type="Texture2D" uid="uid://vgm8baxrl5xb" path="res://assets/character/Bunny Home.png" id="2_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://do7p33hgp75if" path="res://assets/ui/Logo Bunny Bites.png" id="3_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://pd7flhp08dlg" path="res://assets/ui/Label Mulai Bermain.png" id="4_glbon"]
+[ext_resource type="Texture2D" uid="uid://bd5fgtstgi04" path="res://assets/ui/Btn Play.png" id="5_nlkkf"]
+[ext_resource type="Texture2D" uid="uid://c4rsitnof8c37" path="res://assets/ui/Btn Music.png" id="6_8qtwp"]
+[ext_resource type="Texture2D" uid="uid://bxg2yrx41hls7" path="res://assets/ui/Btn Sound.png" id="7_dy7ct"]
+[ext_resource type="Texture2D" uid="uid://c60vgnfgp5lnh" path="res://assets/ui/Btn Settings.png" id="8_0o4t1"]
+
+[node name="MainMenu" type="Control" unique_id=153333171]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dy7ct")
+game_scene = ExtResource("2_0o4t1")
+
+[node name="Background" type="TextureRect" parent="." unique_id=482487818]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_7vrkn")
+expand_mode = 1
+
+[node name="BunnyDisplay" type="TextureRect" parent="." unique_id=722089761]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 343.0
+offset_right = 451.0
+offset_bottom = 663.0
+texture = ExtResource("2_fu7sn")
+expand_mode = 1
+
+[node name="LogoBunnyBites" type="TextureRect" parent="." unique_id=1092863167]
+layout_mode = 0
+offset_left = 426.0
+offset_top = 123.0
+offset_right = 886.0
+offset_bottom = 338.0
+texture = ExtResource("3_fu7sn")
+expand_mode = 1
+
+[node name="LogoMulaiBermain" type="TextureRect" parent="." unique_id=765962665]
+layout_mode = 0
+offset_left = 495.0
+offset_top = 322.0
+offset_right = 805.0
+offset_bottom = 407.0
+texture = ExtResource("4_glbon")
+expand_mode = 1
+
+[node name="BtnPlay" type="TextureButton" parent="." unique_id=1621213341]
+layout_mode = 0
+offset_left = 581.0
+offset_top = 387.0
+offset_right = 721.0
+offset_bottom = 527.0
+texture_normal = ExtResource("5_nlkkf")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TopRightButtons" type="HBoxContainer" parent="." unique_id=1297377341]
+layout_mode = 0
+offset_left = 935.0
+offset_top = 15.0
+offset_right = 1267.0
+offset_bottom = 132.0
+theme_override_constants/separation = -10
+
+[node name="BtnMusic" type="TextureButton" parent="TopRightButtons" unique_id=891938584]
+layout_mode = 2
+texture_normal = ExtResource("6_8qtwp")
+
+[node name="BtnSound" type="TextureButton" parent="TopRightButtons" unique_id=237298760]
+layout_mode = 2
+texture_normal = ExtResource("7_dy7ct")
+
+[node name="BtnSettings" type="TextureButton" parent="TopRightButtons" unique_id=336875043]
+layout_mode = 2
+texture_normal = ExtResource("8_0o4t1")
