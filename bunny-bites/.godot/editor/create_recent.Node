@@ -1,4 +1,5 @@
 TextureButton
-HBoxContainer
 TextureRect
+ColorRect
 Control
+HBoxContainer

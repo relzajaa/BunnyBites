@@ -1,9 +1,11 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1797135205
+::res://::1797248905
 arena.gd::GDScript::1833807185344959137::1797125931::0::1::::<>Node2D<><>0<>0<><>::
 icon.svg::CompressedTexture2D::2267842616895172028::1797125931::1797128967::1::::<><><>0<>0<>a455370ce1a464c7a157d68a7c085c84<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 main.tscn::PackedScene::9041801599118357041::1797125931::0::1::::<><><>0<>0<><>::uid://1eksidpol8jt::::res://arena.gd<>uid://hnrvvnr17sq0::::res://scenes/bunny.tscn<>uid://b0mvxm1w1a8pu::::res://assets/environment/Tiles.png<>uid://cotpsc1e0k7x2::::res://assets/background/Background.png<>uid://cjeii1l24ow5q::::res://assets/props/Bintang.png<>uid://c5bg84orolo54::::res://assets/props/Lubang.png<>uid://bdxdb60e87xag::::res://assets/props/KubanganAir.png<>uid://crxrs64q3qga2::::res://assets/props/Wortel.png<>uid://bvs53co20wy4b::::res://scripts/hud.gd
-main_menu.tscn::PackedScene::2550160214143739935::1797135205::0::1::::<><><>0<>0<><>::uid://cotpsc1e0k7x2::::res://assets/background/Background.png<>uid://vgm8baxrl5xb::::res://assets/character/Bunny Home.png<>uid://do7p33hgp75if::::res://assets/ui/Logo Bunny Bites.png<>uid://pd7flhp08dlg::::res://assets/ui/Label Mulai Bermain.png<>uid://bd5fgtstgi04::::res://assets/ui/Btn Play.png
+main_menu.gd::GDScript::4356697737428154441::1797245993::0::1::::<>Control<><>0<>0<><>::
+main_menu.tscn::PackedScene::2550160214143739935::1797246088::0::1::::<><><>0<>0<><>::uid://cotpsc1e0k7x2::::res://assets/background/Background.png<>uid://b3cof7suxqm6l::::res://main_menu.gd<>uid://d126fe6h8vcy8::::res://main.tscn<>uid://vgm8baxrl5xb::::res://assets/character/Bunny Home.png<>uid://do7p33hgp75if::::res://assets/ui/Logo Bunny Bites.png<>uid://pd7flhp08dlg::::res://assets/ui/Label Mulai Bermain.png<>uid://bd5fgtstgi04::::res://assets/ui/Btn Play.png<>uid://c60vgnfgp5lnh::::res://assets/ui/Btn Settings.png
+default_bus_layout.tres::AudioBusLayout::5715563299226804192::1797248905::0::1::::<><><>0<>0<><>::
 ::res://assets/::1797125931
 ::res://assets/background/::1797128970
 Background.png::CompressedTexture2D::5795651400254772361::1797125931::1797128970::1::::<><><>0<>0<>1318482a95751926faebfdb3ed2126f9<>res://.godot/imported/Background.png-6be4d76c68d11161ca3a2112112543a0.ctex::
@@ -29,7 +31,7 @@ IkonMulai.png::CompressedTexture2D::1938473984183882904::1797125931::1797128968:
 KubanganAir.png::CompressedTexture2D::2644653506793867314::1797125931::1797128968::1::::<><><>0<>0<>69e962d18c3a57ddb4b9a6fd0ff47ea5<>res://.godot/imported/KubanganAir.png-e860605671af0ebc4bedec30c5cb298d.ctex::
 Lubang.png::CompressedTexture2D::6880995833032670249::1797125931::1797128968::1::::<><><>0<>0<>f658ac37c80f533f167d466b56d5bca7<>res://.godot/imported/Lubang.png-f10791fbf3413d5b2c178ab8c26fc4c3.ctex::
 Wortel.png::CompressedTexture2D::6014598404531648051::1797125931::1797128968::1::::<><><>0<>0<>9839876b540d7e71f874f12b2446d5c3<>res://.godot/imported/Wortel.png-683fb0c75646f52bc271a60401e82ec3.ctex::
-::res://assets/ui/::1797135709
+::res://assets/ui/::1797248461
 Btn Music.png::CompressedTexture2D::6844520465599381048::1797135709::1797135713::1::::<><><>0<>0<>cdf5544c55ae866681a468ddd2b252a2<>res://.godot/imported/Btn Music.png-b9264ce5b463d3987a04abd9b69908d0.ctex::
 Btn Play.png::CompressedTexture2D::78212760987588847::1797133252::1797133484::1::::<><><>0<>0<>a67da33a92d7610b73209614f15ae199<>res://.godot/imported/Btn Play.png-6809dc44279c74bcec56d75410ea9d4a.ctex::
 Btn Settings.png::CompressedTexture2D::7001591426449649357::1797133414::1797133484::1::::<><><>0<>0<>78f901d44acdb9a1580e50ab5c67a026<>res://.godot/imported/Btn Settings.png-dab15648a9b3021bd7ef1c854390f460.ctex::
@@ -38,6 +40,18 @@ IndikatorBintang.png::CompressedTexture2D::1926597576713336232::1797125931::1797
 IndikatorHati.png::CompressedTexture2D::7202776343955655515::1797125931::1797128968::1::::<><><>0<>0<>3a27274fca017df6cfcffa49d8025885<>res://.godot/imported/IndikatorHati.png-85315f7cb60315595907d15215fc122c.ctex::
 Label Mulai Bermain.png::CompressedTexture2D::1060978249857439552::1797132862::1797133484::1::::<><><>0<>0<>7b1d356191ae57aa11bc2e6b2840cbe1<>res://.godot/imported/Label Mulai Bermain.png-1818a006075d12c75c86421cbfb52d28.ctex::
 Logo Bunny Bites.png::CompressedTexture2D::8208928189023888637::1797132286::1797133484::1::::<><><>0<>0<>68e241ff3969297ba4784377066b8fc5<>res://.godot/imported/Logo Bunny Bites.png-9383fba42680bca4d8f779b9199072de.ctex::
+::res://assets/ui/Settings/::1797250904
+btnClose.png::CompressedTexture2D::6252683152053773425::1797250883::1797250926::1::::<><><>0<>0<>5ab378db469dfefb8fa6927027bda24a<>res://.godot/imported/btnClose.png-0f9c21c978e5aaf888ff19cd90446b0e.ctex::
+btn_keluar.png::CompressedTexture2D::8061129026926412910::1797246853::1797248778::1::::<><><>0<>0<>95aa7e9b25e0248f6f9a2d933611ffe1<>res://.godot/imported/btn_keluar.png-534c717a1294da3ea2879e27418242c6.ctex::
+icon_music.png::CompressedTexture2D::4508738330939870264::1797246976::1797248778::1::::<><><>0<>0<>6419c47958c1a916fc4f21019083e4ce<>res://.godot/imported/icon_music.png-b30e01d25ef61aeeca9edcadc080b657.ctex::
+icon_sfx.png::CompressedTexture2D::2927011527415604494::1797246910::1797248778::1::::<><><>0<>0<>f48e838bf23a1e7cad862ae865243258<>res://.godot/imported/icon_sfx.png-065fd1899c521f38a92009b27c29ba78.ctex::
+label_musik_latar.png::CompressedTexture2D::4023462568623947702::1797247101::1797248778::1::::<><><>0<>0<>455f620811899d92ca1883136a0673d6<>res://.godot/imported/label_musik_latar.png-f675fbd3b8a8e48f3e0eef7eea58bc5c.ctex::
+label_suara_efek.png::CompressedTexture2D::2957555399081860862::1797247041::1797248778::1::::<><><>0<>0<>70bb43c01aa1762f7da43c67fe10b7c1<>res://.godot/imported/label_suara_efek.png-1c6617365aac4515cae310f6d5b31b88.ctex::
+leaf_decor.png::CompressedTexture2D::7149031091417741699::1797246800::1797248778::1::::<><><>0<>0<>d1c67e5a6b5cd9b15a4b476addd5a0a6<>res://.godot/imported/leaf_decor.png-6ad5cdd2594d6a7968c32532b4435cb7.ctex::
+panel_bg.png::CompressedTexture2D::4293581628022462102::1797246748::1797248778::1::::<><><>0<>0<>261102c8ad1896104bfbbc98f1ded392<>res://.godot/imported/panel_bg.png-65d28afe173841f3d12f715a1546ae9e.ctex::
+title_pengaturan.png::CompressedTexture2D::8250191780473617433::1797247300::1797248778::1::::<><><>0<>0<>feadc7a9d773b36d3af44fa52aa0e1e8<>res://.godot/imported/title_pengaturan.png-ed266f2b91880ca862b2847881f668ff.ctex::
+toggle_off.png::CompressedTexture2D::8707812379473292452::1797247230::1797248778::1::::<><><>0<>0<>34c571d33d0141a19c3ba1eb22334d27<>res://.godot/imported/toggle_off.png-2211879b2e4473f6da1842c1fbd929ef.ctex::
+toggle_on.png::CompressedTexture2D::5325224756714536182::1797247171::1797248778::1::::<><><>0<>0<>85e82795aa2e800be90d749e5d7a54e6<>res://.godot/imported/toggle_on.png-dcbedc1477aec829bb48638860b37794.ctex::
 ::res://scenes/::1797125931
 bunny.gd::GDScript::5874426744081555485::1797125931::0::1::::<>Node2D<><>0<>0<><>::
 bunny.tscn::PackedScene::519229630699272961::1797125931::0::1::::<><><>0<>0<><>::uid://cm71spmtqaaog::::res://assets/character/BunnySide.png<>uid://cpxu7kpcssf38::::res://scenes/bunny.gd<>uid://b3ek7r0r3vby3::::res://assets/character/BunnyBack.png<>uid://dv5mb7s76rys5::::res://assets/character/hopping/Frame-1.png<>uid://bid2rn37k7bcd::::res://assets/character/hopping/Frame-2.png<>uid://c68lf4y8g0wk2::::res://assets/character/hopping/Frame-3.png<>uid://b6wo8wunn6wa6::::res://assets/character/hopping/Frame-4.png<>uid://c2puutsqgv7ow::::res://assets/character/hopping/Frame-5.png<>uid://djoim34i2kbdo::::res://assets/character/hopping/Frame-6.png

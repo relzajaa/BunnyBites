@@ -7,9 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://do7p33hgp75if" path="res://assets/ui/Logo Bunny Bites.png" id="3_fu7sn"]
 [ext_resource type="Texture2D" uid="uid://pd7flhp08dlg" path="res://assets/ui/Label Mulai Bermain.png" id="4_glbon"]
 [ext_resource type="Texture2D" uid="uid://bd5fgtstgi04" path="res://assets/ui/Btn Play.png" id="5_nlkkf"]
-[ext_resource type="Texture2D" uid="uid://c4rsitnof8c37" path="res://assets/ui/Btn Music.png" id="6_8qtwp"]
-[ext_resource type="Texture2D" uid="uid://bxg2yrx41hls7" path="res://assets/ui/Btn Sound.png" id="7_dy7ct"]
 [ext_resource type="Texture2D" uid="uid://c60vgnfgp5lnh" path="res://assets/ui/Btn Settings.png" id="8_0o4t1"]
+[ext_resource type="PackedScene" uid="uid://6egfk63rfi0r" path="res://scenes/settings_popup.tscn" id="9_dy7ct"]
 
 [node name="MainMenu" type="Control" unique_id=153333171]
 layout_mode = 3
@@ -70,20 +69,15 @@ stretch_mode = 5
 
 [node name="TopRightButtons" type="HBoxContainer" parent="." unique_id=1297377341]
 layout_mode = 0
-offset_left = 935.0
-offset_top = 15.0
-offset_right = 1267.0
-offset_bottom = 132.0
+offset_left = 1155.0
+offset_top = 8.0
+offset_right = 1487.0
+offset_bottom = 125.0
 theme_override_constants/separation = -10
-
-[node name="BtnMusic" type="TextureButton" parent="TopRightButtons" unique_id=891938584]
-layout_mode = 2
-texture_normal = ExtResource("6_8qtwp")
-
-[node name="BtnSound" type="TextureButton" parent="TopRightButtons" unique_id=237298760]
-layout_mode = 2
-texture_normal = ExtResource("7_dy7ct")
 
 [node name="BtnSettings" type="TextureButton" parent="TopRightButtons" unique_id=336875043]
 layout_mode = 2
 texture_normal = ExtResource("8_0o4t1")
+
+[node name="SettingsPopup" parent="." unique_id=1794365535 instance=ExtResource("9_dy7ct")]
+layout_mode = 1

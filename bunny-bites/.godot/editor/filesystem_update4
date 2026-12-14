@@ -1,2 +1,5 @@
 res://main_menu.tscn
 res://main_menu.gd
+res://default_bus_layout.tres
+res://scenes/settings_popup.gd
+res://scenes/settings_popup.tscn
