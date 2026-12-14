@@ -24,6 +24,11 @@ const ICON_BACKWARD = preload(
     "res://assets/props/IkonMundur.png"
 )
 
+const COLOR_STAR_ACTIVE = Color("#F5B52E")
+const COLOR_HEART_ACTIVE = Color("#E84F68")
+const COLOR_INDICATOR_INACTIVE = Color("#CBB597")
+const ALPHA_INDICATOR_INACTIVE = 0.45
+
 
 # ==========================================
 # 2. PENGATURAN HUD
@@ -44,6 +49,12 @@ var ui_root: Control
 var star_value_label: Label
 var life_value_label: Label
 
+var star_icons: Array[Label] = []
+var heart_icons: Array[Label] = []
+
+var _displayed_stars: int = 0
+var _displayed_lives: int = 3
+
 var clear_button: Button
 
 
@@ -62,7 +73,14 @@ func _ready() -> void:
 		return
 
 	build_interface()
-	refresh_status()
+
+	if arena.has_signal("stars_changed"):
+		arena.stars_changed.connect(_on_stars_changed)
+	if arena.has_signal("lives_changed"):
+		arena.lives_changed.connect(_on_lives_changed)
+
+	_sync_stars(arena.collected_stars, _get_max_stars(), false)
+	_sync_lives(arena.lives, _get_max_lives(), false)
 
 # ==========================================
 # 4. MEMBUAT STYLE PANEL
@@ -200,57 +218,58 @@ func build_top_bar() -> void:
 	var star_panel = create_panel(
 		ui_root,
 		Vector2(155, 20),
-		Vector2(140, 55)
+		Vector2(195, 55)
 	)
 
-	var star_icon = create_label(
-		star_panel,
-		"★",
-		Vector2(5, 0),
-		Vector2(45, 55),
-		32
-	)
-
-	star_icon.add_theme_color_override(
-		"font_color",
-		Color("#F5B52E")
-	)
+	star_icons.clear()
+	for i in range(3):
+		var star_icon = create_label(
+			star_panel,
+			"★",
+			Vector2(12 + (i * 36), 0),
+			Vector2(36, 55),
+			28
+		)
+		star_icon.pivot_offset = star_icon.size * 0.5
+		star_icon.add_theme_color_override("font_color", COLOR_INDICATOR_INACTIVE)
+		star_icon.modulate.a = ALPHA_INDICATOR_INACTIVE
+		star_icons.append(star_icon)
 
 	star_value_label = create_label(
 		star_panel,
 		"0/3",
-		Vector2(50, 0),
-		Vector2(85, 55),
-		23
+		Vector2(122, 0),
+		Vector2(64, 55),
+		22
 	)
 
 
 	# NYAWA
 	var life_panel = create_panel(
 		ui_root,
-		Vector2(305, 20),
-		Vector2(140, 55)
+		Vector2(360, 20),
+		Vector2(195, 55)
 	)
 
-	var heart_icon = create_label(
-		life_panel,
-		"♥",
-		Vector2(5, 0),
-		Vector2(45, 55),
-		32
-	)
-
-	heart_icon.add_theme_color_override(
-		"font_color",
-		Color("#E84F68")
-	)
+	heart_icons.clear()
+	for i in range(3):
+		var heart_icon = create_label(
+			life_panel,
+			"♥",
+			Vector2(12 + (i * 36), 0),
+			Vector2(36, 55),
+			28
+		)
+		heart_icon.pivot_offset = heart_icon.size * 0.5
+		heart_icon.add_theme_color_override("font_color", COLOR_HEART_ACTIVE)
+		heart_icons.append(heart_icon)
 
 	life_value_label = create_label(
 		life_panel,
 		"3/3",
-		Vector2(50, 0),
-		Vector2(85, 55),
-		23
+		Vector2(122, 0),
+		Vector2(64, 55),
+		22
 	)
 
 
@@ -654,15 +673,103 @@ func _clear_commands() -> void:
 # 18. MEMPERBARUI STATUS HUD
 # ==========================================
 
+func _get_max_stars() -> int:
+	if arena != null and "MAX_STARS" in arena:
+		return int(arena.MAX_STARS)
+	return star_icons.size()
+
+
+func _get_max_lives() -> int:
+	if arena != null and "MAX_LIVES" in arena:
+		return int(arena.MAX_LIVES)
+	return heart_icons.size()
+
+
+func _on_stars_changed(collected: int, max_stars: int) -> void:
+	_sync_stars(collected, max_stars, true)
+
+
+func _on_lives_changed(current_lives: int, max_lives: int) -> void:
+	_sync_lives(current_lives, max_lives, true)
+
+
+func _animate_indicator(icon: Label, gained: bool) -> void:
+	if icon.has_meta("feedback_tween"):
+		var existing = icon.get_meta("feedback_tween")
+		if existing is Tween and existing.is_valid():
+			existing.kill()
+
+	icon.scale = Vector2.ONE
+	var tween := icon.create_tween()
+	icon.set_meta("feedback_tween", tween)
+
+	if gained:
+		tween.tween_property(icon, "scale", Vector2(1.38, 1.38), 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.tween_property(icon, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	else:
+		tween.tween_property(icon, "scale", Vector2(0.7, 0.7), 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.tween_property(icon, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _sync_indicator_group(
+	icons: Array[Label],
+	value_label: Label,
+	current_value: int,
+	max_value: int,
+	previous_value: int,
+	active_color: Color,
+	animate: bool
+) -> void:
+	if value_label == null:
+		return
+
+	value_label.text = str(current_value) + "/" + str(max_value)
+
+	for i in range(icons.size()):
+		var icon := icons[i]
+		var is_active := i < current_value
+		icon.add_theme_color_override(
+			"font_color",
+			active_color if is_active else COLOR_INDICATOR_INACTIVE
+		)
+		icon.modulate.a = 1.0 if is_active else ALPHA_INDICATOR_INACTIVE
+
+		if animate:
+			var was_active := i < previous_value
+			if is_active != was_active:
+				_animate_indicator(icon, is_active)
+
+
+func _sync_stars(collected: int, max_stars: int, animate: bool) -> void:
+	_sync_indicator_group(
+		star_icons,
+		star_value_label,
+		collected,
+		max_stars,
+		_displayed_stars,
+		COLOR_STAR_ACTIVE,
+		animate
+	)
+	_displayed_stars = collected
+
+
+func _sync_lives(current_lives: int, max_lives: int, animate: bool) -> void:
+	_sync_indicator_group(
+		heart_icons,
+		life_value_label,
+		current_lives,
+		max_lives,
+		_displayed_lives,
+		COLOR_HEART_ACTIVE,
+		animate
+	)
+	_displayed_lives = current_lives
+
+
 func refresh_status() -> void:
 
 	if arena == null:
 		return
 
-	star_value_label.text = (
-		str(arena.collected_stars) + "/3"
-	)
-
-	life_value_label.text = (
-		str(arena.lives) + "/3"
-	)
+	_sync_stars(arena.collected_stars, _get_max_stars(), false)
+	_sync_lives(arena.lives, _get_max_lives(), false)

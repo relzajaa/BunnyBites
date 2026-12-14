@@ -26,15 +26,32 @@ const WATER_CELL = Vector2i(2, 1)
 
 const CARROT_CELL = Vector2i(1, 1)
 
+const MAX_LIVES: int = 3
+const MAX_STARS: int = 3
+
 
 # ==========================================
-# 2. VARIABEL PERMAINAN
+# 2. SIGNAL & VARIABEL PERMAINAN
 # ==========================================
+
+signal lives_changed(current_lives: int, max_lives: int)
+signal stars_changed(collected: int, max_stars: int)
 
 var current_cell: Vector2i = START_CELL
 
-var lives: int = 3
-var collected_stars: int = 0
+var lives: int = MAX_LIVES:
+	set(value):
+		var clamped := clampi(value, 0, MAX_LIVES)
+		if lives != clamped:
+			lives = clamped
+			lives_changed.emit(lives, MAX_LIVES)
+
+var collected_stars: int = 0:
+	set(value):
+		var clamped := clampi(value, 0, MAX_STARS)
+		if collected_stars != clamped:
+			collected_stars = clamped
+			stars_changed.emit(collected_stars, MAX_STARS)
 
 var is_executing: bool = false
 var game_over: bool = false
