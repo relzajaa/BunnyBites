@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 res://scenes/LevelResult.tscn
 res://scenes/level_result.gd
 res://scripts/hud.gd
@@ -8,3 +9,7 @@ res://scenes/LevelResultSuccess.tscn
 res://scenes/LevelResultFailed.tscn
 res://scenes/level_result_success.gd
 res://scenes/level_result_failed.gd
+=======
+res://scenes/settings_popup.tscn
+res://.mcp.json
+>>>>>>> Stashed changes
