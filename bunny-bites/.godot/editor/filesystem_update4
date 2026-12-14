@@ -1,15 +1,2 @@
-<<<<<<< Updated upstream
-res://scenes/LevelResult.tscn
-res://scenes/level_result.gd
-res://scripts/hud.gd
-res://scenes/settings_popup.tscn
-res://main.tscn
-res://main_menu.tscn
-res://scenes/LevelResultSuccess.tscn
-res://scenes/LevelResultFailed.tscn
-res://scenes/level_result_success.gd
-res://scenes/level_result_failed.gd
-=======
-res://scenes/settings_popup.tscn
-res://.mcp.json
->>>>>>> Stashed changes
+res://arena.gd
+res://scenes/bunny.gd

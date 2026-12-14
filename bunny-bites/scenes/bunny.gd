@@ -3,12 +3,18 @@ extends Node2D
 @onready var side_sprite: Sprite2D = $SideSprite
 @onready var back_sprite: Sprite2D = $BackSprite
 @onready var hopping: AnimatedSprite2D = $HoppingAnimation
+@onready var front_sprite: Sprite2D = get_node_or_null("FrontSprite")
 
 # Pengaturan gerakan
 const MOVE_DURATION = 0.75
 const JUMP_HEIGHT = 15.0
 
+const ANIM_SIDE = "default"
+const FORWARD_ANIMATIONS: Array[String] = ["walk_forward", "walk_up"]
+const BACKWARD_ANIMATIONS: Array[String] = ["walk_backward", "walk_down"]
+
 var is_moving = false
+var last_direction: String = "MAJU"
 
 
 func _ready() -> void:
@@ -21,20 +27,68 @@ func _ready() -> void:
 	back_sprite.position = side_sprite.position
 	hopping.position = side_sprite.position
 
+	if front_sprite:
+		front_sprite.scale = side_sprite.scale
+		front_sprite.position = side_sprite.position
+
 	set_idle_direction("MAJU")
+
+
+func _hide_all_sprites() -> void:
+
+	hopping.stop()
+	hopping.visible = false
+	back_sprite.visible = false
+	side_sprite.visible = false
+	if front_sprite:
+		front_sprite.visible = false
+
+
+func _resolve_animation(direction: String) -> String:
+
+	if hopping.sprite_frames == null:
+		return ""
+
+	var candidates: Array[String] = []
+	match direction:
+		"KIRI", "KANAN":
+			candidates = [ANIM_SIDE]
+		"MAJU":
+			candidates = FORWARD_ANIMATIONS
+		"MUNDUR":
+			candidates = BACKWARD_ANIMATIONS
+
+	for anim_name in candidates:
+		if hopping.sprite_frames.has_animation(anim_name) and hopping.sprite_frames.get_frame_count(anim_name) > 0:
+			return anim_name
+
+	return ""
 
 
 # Tampilan kelinci ketika sudah mendarat
 func set_idle_direction(direction: String) -> void:
 
-	hopping.stop()
-	hopping.visible = false
+	last_direction = direction
+	_hide_all_sprites()
 
-	back_sprite.visible = direction == "MAJU"
-	side_sprite.visible = direction != "MAJU"
-
-	# BunnySide aslinya menghadap kanan
-	side_sprite.flip_h = direction == "KIRI"
+	match direction:
+		"MAJU":
+			back_sprite.visible = true
+		"MUNDUR":
+			if front_sprite:
+				front_sprite.visible = true
+			else:
+				side_sprite.visible = true
+				side_sprite.flip_h = false
+		"KIRI":
+			side_sprite.visible = true
+			side_sprite.flip_h = true
+		"KANAN":
+			side_sprite.visible = true
+			side_sprite.flip_h = false
+		_:
+			side_sprite.visible = true
+			side_sprite.flip_h = false
 
 
 # Fungsi utama gerakan kelinci
@@ -44,38 +98,44 @@ func move_to(target_position: Vector2, direction: String) -> void:
 		return
 
 	is_moving = true
+	last_direction = direction
+	_hide_all_sprites()
 
 	var active_sprite: Node2D
+	var anim_name := _resolve_animation(direction)
 
-	# Menentukan gambar berdasarkan arah
-	if direction == "MAJU":
+	# Menentukan gambar/animasi berdasarkan arah
+	if anim_name != "":
+
+		# Aset hopping samping aslinya menghadap kiri; KANAN perlu flip
+		hopping.flip_h = direction == "KANAN"
+
+		hopping.frame = 0
+		hopping.visible = true
+		hopping.play(anim_name)
+
+		active_sprite = hopping
+
+	elif direction == "MAJU":
 
 		back_sprite.visible = true
-		side_sprite.visible = false
-		hopping.visible = false
-
 		active_sprite = back_sprite
+
+	elif direction == "MUNDUR" and front_sprite:
+
+		front_sprite.visible = true
+		active_sprite = front_sprite
 
 	else:
 
-		back_sprite.visible = false
-		side_sprite.visible = false
-
-		# Aset hopping aslinya menghadap kiri
-		# KANAN perlu flip, KIRI tidak
-		hopping.flip_h = direction == "KANAN"
-
-		hopping.stop()
-		hopping.frame = 0
-		hopping.visible = true
-		hopping.play("default")
-
-		active_sprite = hopping
+		side_sprite.visible = true
+		side_sprite.flip_h = direction == "KIRI"
+		active_sprite = side_sprite
 
 	# Menyimpan posisi awal sprite
 	var original_y = active_sprite.position.y
 
-	# Tween perpindahan horizontal
+	# Tween perpindahan horizontal/vertikal
 	var move_tween = create_tween()
 
 	move_tween.set_trans(Tween.TRANS_SINE)
@@ -108,7 +168,8 @@ func move_to(target_position: Vector2, direction: String) -> void:
 
 	# Menunggu seluruh animasi selesai
 	await move_tween.finished
-	await jump_tween.finished
+	if jump_tween.is_running():
+		await jump_tween.finished
 
 	# Menampilkan karakter setelah mendarat
 	set_idle_direction(direction)
