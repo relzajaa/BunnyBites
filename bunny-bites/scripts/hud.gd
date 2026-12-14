@@ -20,6 +20,10 @@ const ICON_RIGHT = preload(
     "res://assets/props/IkonKanan.png"
 )
 
+const ICON_BACKWARD = preload(
+    "res://assets/props/IkonMundur.png"
+)
+
 
 # ==========================================
 # 2. PENGATURAN HUD
@@ -386,49 +390,63 @@ func build_control_panel() -> void:
 
 	create_panel(
 		ui_root,
-		Vector2(980, 170),
-		Vector2(250, 405)
+		Vector2(980, 128),
+		Vector2(250, 472)
 	)
 
 	# MULAI
-	create_texture_button(
+	var start_btn := create_texture_button(
 		ICON_START,
-		Vector2(995, 183),
+		Vector2(995, 142),
 		Vector2(220, 72),
 		_run_program
 	)
+	start_btn.name = "BtnMulai"
 
 	# KIRI
-	create_texture_button(
+	var left_btn := create_texture_button(
 		ICON_LEFT,
-		Vector2(995, 263),
+		Vector2(995, 222),
 		Vector2(220, 68),
 		_add_left
 	)
+	left_btn.name = "BtnKiri"
 
 	# MAJU
-	create_texture_button(
+	var forward_btn := create_texture_button(
 		ICON_FORWARD,
-		Vector2(995, 339),
+		Vector2(995, 296),
 		Vector2(220, 68),
 		_add_forward
 	)
+	forward_btn.name = "BtnMaju"
 
 	# KANAN
-	create_texture_button(
+	var right_btn := create_texture_button(
 		ICON_RIGHT,
-		Vector2(995, 415),
+		Vector2(995, 370),
 		Vector2(220, 68),
 		_add_right
 	)
+	right_btn.name = "BtnKanan"
+
+	# MUNDUR
+	var backward_btn := create_texture_button(
+		ICON_BACKWARD,
+		Vector2(995, 444),
+		Vector2(220, 68),
+		_add_backward
+	)
+	backward_btn.name = "BtnMundur"
 
 
 	# KOSONGKAN PERINTAH
 	clear_button = Button.new()
+	clear_button.name = "BtnClear"
 
 	clear_button.text = "KOSONGKAN PERINTAH"
 
-	clear_button.position = Vector2(1005, 496)
+	clear_button.position = Vector2(1005, 526)
 	clear_button.size = Vector2(210, 43)
 
 	clear_button.add_theme_font_size_override(
@@ -483,6 +501,11 @@ func _add_forward() -> void:
 func _add_right() -> void:
 
 	add_command("KANAN")
+
+
+func _add_backward() -> void:
+
+	add_command("MUNDUR")
 
 
 func add_command(command: String) -> void:
