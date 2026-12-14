@@ -60,7 +60,6 @@ func _ready() -> void:
 	build_interface()
 	refresh_status()
 
-
 # ==========================================
 # 4. MEMBUAT STYLE PANEL
 # ==========================================

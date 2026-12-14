@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://brs7g57jxbfs5"]
+
+[ext_resource type="Texture2D" uid="uid://df1bl1wwgiwg2" path="res://assets/ui/UI_PAPAN SKOR_V1.png" id="1_5v1yb"]
+[ext_resource type="Script" uid="uid://cdrsdgm2b5cbp" path="res://scenes/level_result_failed.gd" id="1_i0vrd"]
+[ext_resource type="Texture2D" uid="uid://bgvtymrt102qn" path="res://assets/environment/gameplay.png" id="2_5v1yb"]
+[ext_resource type="Texture2D" uid="uid://cjeii1l24ow5q" path="res://assets/props/Bintang.png" id="3_fgcqv"]
+[ext_resource type="Texture2D" uid="uid://bmaec4mqrr81g" path="res://assets/props/Props_Daun Kecil_V1.png" id="5_tvpmt"]
+[ext_resource type="Texture2D" uid="uid://bcdqxg1xcuih8" path="res://assets/ui/UI_Ulangi_V1.png" id="6_ti6mp"]
+[ext_resource type="Texture2D" uid="uid://dc4ff8x2xk31p" path="res://assets/ui/UI_Teks Coba Lagi_V1.png" id="7_c36je"]
+
+[node name="LevelResultFailed" type="Control" unique_id=822665355]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i0vrd")
+
+[node name="GameplayBG" type="TextureRect" parent="." unique_id=1152135776]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 718.0
+texture = ExtResource("2_5v1yb")
+expand_mode = 1
+
+[node name="DimBackground" type="ColorRect" parent="." unique_id=421541241]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -2.0
+offset_right = 1.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.19607843)
+
+[node name="LeafRightTop" type="TextureRect" parent="." unique_id=2071836771]
+layout_mode = 0
+offset_left = 779.0
+offset_top = 189.0
+offset_right = 903.5442
+offset_bottom = 281.0
+texture = ExtResource("5_tvpmt")
+expand_mode = 1
+flip_h = true
+
+[node name="LeafLeftTop" type="TextureRect" parent="." unique_id=1334242864]
+layout_mode = 0
+offset_left = 348.0
+offset_top = 190.0
+offset_right = 472.5442
+offset_bottom = 282.0
+texture = ExtResource("5_tvpmt")
+expand_mode = 1
+
+[node name="PanelBackground" type="TextureRect" parent="." unique_id=237115378]
+layout_mode = 0
+offset_left = 368.0
+offset_top = 162.0
+offset_right = 881.3333
+offset_bottom = 547.0
+texture = ExtResource("1_5v1yb")
+expand_mode = 1
+
+[node name="Star3" type="TextureRect" parent="." unique_id=135734998]
+layout_mode = 0
+offset_left = 496.0
+offset_top = 103.0
+offset_right = 745.67676
+offset_bottom = 249.0
+texture = ExtResource("3_fgcqv")
+expand_mode = 1
+
+[node name="LeafRightDown" type="TextureRect" parent="." unique_id=686408354]
+layout_mode = 0
+offset_left = 773.0
+offset_top = 425.0
+offset_right = 930.034
+offset_bottom = 541.0
+texture = ExtResource("5_tvpmt")
+expand_mode = 1
+flip_h = true
+
+[node name="LeafLeftDown" type="TextureRect" parent="." unique_id=1282509006]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 424.0
+offset_right = 469.034
+offset_bottom = 540.0
+texture = ExtResource("5_tvpmt")
+expand_mode = 1
+
+[node name="RetryButton" type="TextureButton" parent="." unique_id=834805698]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 399.0
+offset_right = 716.0
+offset_bottom = 485.0
+texture_normal = ExtResource("6_ti6mp")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="TittleFailed" type="TextureRect" parent="." unique_id=1645561988]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 255.0
+offset_right = 784.6666
+offset_bottom = 403.0
+texture = ExtResource("7_c36je")
+expand_mode = 1
+
+[connection signal="pressed" from="RetryButton" to="." method="_on_retry_button_pressed"]
