@@ -3,12 +3,25 @@
 [ext_resource type="Texture2D" uid="uid://cm71spmtqaaog" path="res://assets/character/BunnySide.png" id="1_0sl5a"]
 [ext_resource type="Script" uid="uid://cpxu7kpcssf38" path="res://scenes/bunny.gd" id="1_1ypmr"]
 [ext_resource type="Texture2D" uid="uid://b3ek7r0r3vby3" path="res://assets/character/BunnyBack.png" id="2_mfjs7"]
+[ext_resource type="Texture2D" uid="uid://c0x0pybys1l8y" path="res://assets/character/BunnyFront.png" id="3_front"]
 [ext_resource type="Texture2D" uid="uid://dv5mb7s76rys5" path="res://assets/character/hopping/Frame-1.png" id="3_1ypmr"]
 [ext_resource type="Texture2D" uid="uid://bid2rn37k7bcd" path="res://assets/character/hopping/Frame-2.png" id="4_wqkoa"]
 [ext_resource type="Texture2D" uid="uid://c68lf4y8g0wk2" path="res://assets/character/hopping/Frame-3.png" id="5_5g1bf"]
 [ext_resource type="Texture2D" uid="uid://b6wo8wunn6wa6" path="res://assets/character/hopping/Frame-4.png" id="6_84m58"]
 [ext_resource type="Texture2D" uid="uid://c2puutsqgv7ow" path="res://assets/character/hopping/Frame-5.png" id="7_su7q7"]
 [ext_resource type="Texture2D" uid="uid://djoim34i2kbdo" path="res://assets/character/hopping/Frame-6.png" id="8_njtq1"]
+[ext_resource type="Texture2D" uid="uid://cwk4t5b2fs8av" path="res://assets/character/hopping/BunnyBack_Frame_01.png" id="9_bf1"]
+[ext_resource type="Texture2D" uid="uid://dwe5in4tklvp1" path="res://assets/character/hopping/BunnyBack_Frame_02.png" id="10_bf2"]
+[ext_resource type="Texture2D" uid="uid://w2dwgxq3g835" path="res://assets/character/hopping/BunnyBack_Frame_03.png" id="11_bf3"]
+[ext_resource type="Texture2D" uid="uid://diesykg3woaly" path="res://assets/character/hopping/BunnyBack_Frame_04.png" id="12_bf4"]
+[ext_resource type="Texture2D" uid="uid://dv7suvs41wcwb" path="res://assets/character/hopping/BunnyBack_Frame_05.png" id="13_bf5"]
+[ext_resource type="Texture2D" uid="uid://dnx5xweiyoa5q" path="res://assets/character/hopping/BunnyBack_Frame_06.png" id="14_bf6"]
+[ext_resource type="Texture2D" uid="uid://2d7aubnh1ldg" path="res://assets/character/hopping/BunnyFront_Frame_1.png" id="15_ff1"]
+[ext_resource type="Texture2D" uid="uid://n5n0fwjkeir4" path="res://assets/character/hopping/BunnyFront_Frame_2.png" id="16_ff2"]
+[ext_resource type="Texture2D" uid="uid://cwbnvlgfeqg0n" path="res://assets/character/hopping/BunnyFront_Frame_3.png" id="17_ff3"]
+[ext_resource type="Texture2D" uid="uid://be44w67oa0uo1" path="res://assets/character/hopping/BunnyFront_Frame_4.png" id="18_ff4"]
+[ext_resource type="Texture2D" uid="uid://b4svuvn2wgkdb" path="res://assets/character/hopping/BunnyFront_Frame_5.png" id="19_ff5"]
+[ext_resource type="Texture2D" uid="uid://cdd4nbrsinccu" path="res://assets/character/hopping/BunnyFront_Frame_6.png" id="20_ff6"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ql73s"]
 animations = [{
@@ -34,6 +47,52 @@ animations = [{
 "loop": 1,
 "name": &"default",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_ff1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_ff2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_ff3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ff4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_ff5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_ff6")
+}],
+"loop": true,
+"name": &"walk_backward",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_bf1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_bf2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_bf3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_bf4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_bf5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_bf6")
+}],
+"loop": true,
+"name": &"walk_forward",
+"speed": 8.0
 }]
 
 [node name="Bunny" type="Node2D" unique_id=288924316]
@@ -47,6 +106,11 @@ texture = ExtResource("1_0sl5a")
 visible = false
 scale = Vector2(0.15, 0.15)
 texture = ExtResource("2_mfjs7")
+
+[node name="FrontSprite" type="Sprite2D" parent="." unique_id=1957241038]
+visible = false
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("3_front")
 
 [node name="HoppingAnimation" type="AnimatedSprite2D" parent="." unique_id=1675671215]
 visible = false
