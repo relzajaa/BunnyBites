@@ -42,97 +42,98 @@ color = Color(1, 1, 1, 1)
 
 [node name="LeafRightTop" type="TextureRect" parent="." unique_id=2071836771]
 layout_mode = 0
-offset_left = 779.0
-offset_top = 189.0
-offset_right = 903.5442
-offset_bottom = 281.0
+offset_left = 794.33
+offset_top = 194.5
+offset_right = 918.88
+offset_bottom = 286.5
 texture = ExtResource("5_tvpmt")
 expand_mode = 1
 flip_h = true
 
 [node name="LeafLeftTop" type="TextureRect" parent="." unique_id=1334242864]
 layout_mode = 0
-offset_left = 348.0
-offset_top = 190.0
-offset_right = 472.5442
-offset_bottom = 282.0
+offset_left = 363.33
+offset_top = 195.5
+offset_right = 487.88
+offset_bottom = 287.5
 texture = ExtResource("5_tvpmt")
 expand_mode = 1
 
 [node name="PanelBackground" type="TextureRect" parent="." unique_id=237115378]
 layout_mode = 0
-offset_left = 368.0
-offset_top = 162.0
-offset_right = 881.3333
-offset_bottom = 547.0
+offset_left = 383.33
+offset_top = 167.5
+offset_right = 896.67
+offset_bottom = 552.5
 texture = ExtResource("1_5v1yb")
 expand_mode = 1
 
 [node name="Star3" type="TextureRect" parent="." unique_id=135734998]
 layout_mode = 0
-offset_left = 496.0
-offset_top = 103.0
-offset_right = 745.67676
-offset_bottom = 249.0
+offset_left = 515.16
+offset_top = 104.0
+offset_right = 764.84
+offset_bottom = 250.0
 texture = ExtResource("3_fgcqv")
 expand_mode = 1
 
 [node name="LeafRightDown" type="TextureRect" parent="." unique_id=686408354]
 layout_mode = 0
-offset_left = 773.0
-offset_top = 425.0
-offset_right = 930.034
-offset_bottom = 541.0
+offset_left = 788.33
+offset_top = 430.5
+offset_right = 945.37
+offset_bottom = 546.5
 texture = ExtResource("5_tvpmt")
 expand_mode = 1
 flip_h = true
 
 [node name="LeafLeftDown" type="TextureRect" parent="." unique_id=1282509006]
 layout_mode = 0
-offset_left = 312.0
-offset_top = 424.0
-offset_right = 469.034
-offset_bottom = 540.0
+offset_left = 327.33
+offset_top = 429.5
+offset_right = 484.37
+offset_bottom = 545.5
 texture = ExtResource("5_tvpmt")
 expand_mode = 1
 
 [node name="RetryButton" type="TextureButton" parent="." unique_id=834805698]
 layout_mode = 0
-offset_left = 536.0
-offset_top = 399.0
-offset_right = 716.0
-offset_bottom = 485.0
+offset_left = 550.0
+offset_top = 412.0
+offset_right = 730.0
+offset_bottom = 496.0
 texture_normal = ExtResource("6_ti6mp")
 ignore_texture_size = true
 stretch_mode = 0
 
 [node name="TittleFailed" type="TextureRect" parent="." unique_id=1645561988]
 layout_mode = 0
-offset_left = 464.0
-offset_top = 255.0
-offset_right = 784.6666
-offset_bottom = 403.0
+offset_left = 479.67
+offset_top = 250.0
+offset_right = 800.33
+offset_bottom = 370.0
 texture = ExtResource("7_c36je")
 expand_mode = 1
+stretch_mode = 5
 
 [node name="InfoLabel" type="Label" parent="." unique_id=1525367891]
 layout_mode = 0
-offset_left = 405.0
-offset_top = 246.0
-offset_right = 845.0
-offset_bottom = 276.0
+offset_left = 415.0
+offset_top = 376.0
+offset_right = 865.0
+offset_bottom = 404.0
 theme_override_colors/font_color = Color(0.45882353, 0.2627451, 0.12156863, 1)
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 18
 text = "Level 1  •  Bintang: 0/3  •  Nyawa: 0/3"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="MenuButton" type="TextureButton" parent="." unique_id=1525367892]
 layout_mode = 0
-offset_left = 540.0
-offset_top = 490.0
-offset_right = 710.0
-offset_bottom = 544.0
+offset_left = 555.0
+offset_top = 500.0
+offset_right = 725.0
+offset_bottom = 550.0
 texture_normal = ExtResource("8_menu")
 ignore_texture_size = true
 stretch_mode = 5

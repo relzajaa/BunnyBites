@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1797303225
+::res://::1797304068
 .mcp.json::JSON::-1::1797280066::0::1::::<><><>0<>0<><>::
 arena.gd::GDScript::1833807185344959137::1797297795::0::1::::<>Node2D<><>0<>0<><>::
 default_bus_layout.tres::AudioBusLayout::5715563299226804192::1797273025::0::1::::<><><>0<>0<><>::
@@ -329,7 +329,7 @@ level_select.tscn::PackedScene::8128254218110721256::1797298758::0::1::::<><><>0
 pause_popup.gd::GDScript::3682976664555155671::1797302135::0::1::::<>Control<><>0<>0<><>::
 pause_popup.tscn::PackedScene::1054079372638515256::1797303248::0::1::::<><><>0<>0<><>::res://scenes/pause_popup.gd<>uid://b2f3wrnx8hrsg::::res://assets/ui/Settings/panel_bg.png<>uid://bmaec4mqrr81g::::res://assets/props/Props_Daun Kecil_V1.png<>uid://c3obfubu1x4c0::::res://assets/ui/UI_Lanjut_V1.png<>uid://bcdqxg1xcuih8::::res://assets/ui/UI_Ulangi_V1.png<>uid://dm34u8vpl1sw1::::res://assets/ui/Settings/btn_keluar.png<>uid://cxr7nyrrdyops::::res://shaders/popup_blur_material.tres
 settings_popup.gd::GDScript::2664774293200454549::1797297757::0::1::::<>Control<><>0<>0<><>::
-settings_popup.tscn::PackedScene::2184485469138920827::1797280066::0::1::::<><><>0<>0<><>::uid://c84bq6hijmv1l::::res://assets/ui/Settings/leaf_decor.png<>uid://bd73pcox3xjmb::::res://scenes/settings_popup.gd<>uid://b2f3wrnx8hrsg::::res://assets/ui/Settings/panel_bg.png<>uid://dpsppn71x85on::::res://assets/ui/Settings/title_pengaturan.png<>uid://cvc31pl7srxi4::::res://assets/ui/Settings/btnClose.png<>uid://bhx4pm036eltm::::res://assets/ui/Settings/icon_sfx.png<>uid://biewrgfbqb7eo::::res://assets/ui/Settings/label_suara_efek.png<>uid://ch4tw522vv5g1::::res://assets/ui/Settings/toggle_on.png<>uid://b5ici5m78jdgi::::res://assets/ui/Settings/icon_music.png<>uid://bxk83t2xt25tq::::res://assets/ui/Settings/label_musik_latar.png<>uid://dm34u8vpl1sw1::::res://assets/ui/Settings/btn_keluar.png
+settings_popup.tscn::PackedScene::2184485469138920827::1797303353::0::1::::<><><>0<>0<><>::uid://c84bq6hijmv1l::::res://assets/ui/Settings/leaf_decor.png<>uid://bd73pcox3xjmb::::res://scenes/settings_popup.gd<>uid://b2f3wrnx8hrsg::::res://assets/ui/Settings/panel_bg.png<>uid://dpsppn71x85on::::res://assets/ui/Settings/title_pengaturan.png<>uid://cvc31pl7srxi4::::res://assets/ui/Settings/btnClose.png<>uid://bhx4pm036eltm::::res://assets/ui/Settings/icon_sfx.png<>uid://biewrgfbqb7eo::::res://assets/ui/Settings/label_suara_efek.png<>uid://ch4tw522vv5g1::::res://assets/ui/Settings/toggle_on.png<>uid://b5ici5m78jdgi::::res://assets/ui/Settings/icon_music.png<>uid://bxk83t2xt25tq::::res://assets/ui/Settings/label_musik_latar.png<>uid://dm34u8vpl1sw1::::res://assets/ui/Settings/btn_keluar.png<>res://shaders/popup_blur_material.tres
 ::res://scripts/::1797298460
 audio_manager.gd::GDScript::192938224891577158::1797297701::0::1::::<>Node<><>0<>0<><>::
 game_controller.gd::GDScript::7152637019398518908::1797302134::0::1::::<>CanvasLayer<><>0<>0<><>::

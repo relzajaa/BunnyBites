@@ -45,113 +45,114 @@ color = Color(1, 1, 1, 1)
 
 [node name="LeafRightTop" type="TextureRect" parent="." unique_id=2071836771]
 layout_mode = 0
-offset_left = 779.0
-offset_top = 189.0
-offset_right = 903.5442
-offset_bottom = 281.0
+offset_left = 794.33
+offset_top = 194.5
+offset_right = 918.88
+offset_bottom = 286.5
 texture = ExtResource("1_gdyby")
 expand_mode = 1
 flip_h = true
 
 [node name="LeafLeftTop" type="TextureRect" parent="." unique_id=1334242864]
 layout_mode = 0
-offset_left = 348.0
-offset_top = 190.0
-offset_right = 472.5442
-offset_bottom = 282.0
+offset_left = 363.33
+offset_top = 195.5
+offset_right = 487.88
+offset_bottom = 287.5
 texture = ExtResource("1_gdyby")
 expand_mode = 1
 
 [node name="PanelBackground" type="TextureRect" parent="." unique_id=237115378]
 layout_mode = 0
-offset_left = 368.0
-offset_top = 162.0
-offset_right = 881.3333
-offset_bottom = 547.0
+offset_left = 383.33
+offset_top = 167.5
+offset_right = 896.67
+offset_bottom = 552.5
 texture = ExtResource("2_xw1s2")
 expand_mode = 1
 
 [node name="TittleSucces" type="TextureRect" parent="." unique_id=1150305792]
 layout_mode = 0
-offset_left = 456.0
-offset_top = 230.0
-offset_right = 784.0
-offset_bottom = 447.0
+offset_left = 440.0
+offset_top = 234.0
+offset_right = 840.0
+offset_bottom = 384.0
 texture = ExtResource("3_6q4vk")
 expand_mode = 1
+stretch_mode = 5
 
 [node name="Star1" type="TextureRect" parent="." unique_id=654067725]
 layout_mode = 0
-offset_left = 421.0
-offset_top = 146.0
-offset_right = 592.0115
-offset_bottom = 246.0
+offset_left = 436.33
+offset_top = 151.5
+offset_right = 607.34
+offset_bottom = 251.5
 texture = ExtResource("4_4lpl5")
 expand_mode = 1
 
 [node name="Star2" type="TextureRect" parent="." unique_id=2068718714]
 layout_mode = 0
-offset_left = 649.0
-offset_top = 144.0
-offset_right = 820.0115
-offset_bottom = 244.0
+offset_left = 664.33
+offset_top = 149.5
+offset_right = 835.34
+offset_bottom = 249.5
 texture = ExtResource("4_4lpl5")
 expand_mode = 1
 
 [node name="Star3" type="TextureRect" parent="." unique_id=135734998]
 layout_mode = 0
-offset_left = 496.0
-offset_top = 103.0
-offset_right = 745.67676
-offset_bottom = 249.0
+offset_left = 511.33
+offset_top = 108.5
+offset_right = 761.01
+offset_bottom = 254.5
 texture = ExtResource("4_4lpl5")
 expand_mode = 1
 
 [node name="ContinueButton" type="TextureButton" parent="." unique_id=1200504210]
 layout_mode = 0
-offset_left = 439.0
-offset_top = 406.0
-offset_right = 615.2949
-offset_bottom = 484.0
+offset_left = 454.33
+offset_top = 412.0
+offset_right = 630.63
+offset_bottom = 490.0
 texture_normal = ExtResource("5_0voup")
 ignore_texture_size = true
 stretch_mode = 0
 
 [node name="LeafRightDown" type="TextureRect" parent="." unique_id=686408354]
 layout_mode = 0
-offset_left = 773.0
-offset_top = 425.0
-offset_right = 930.034
-offset_bottom = 541.0
+offset_left = 788.33
+offset_top = 430.5
+offset_right = 945.37
+offset_bottom = 546.5
 texture = ExtResource("1_gdyby")
 expand_mode = 1
 flip_h = true
 
 [node name="LeafLeftDown" type="TextureRect" parent="." unique_id=1282509006]
 layout_mode = 0
-offset_left = 312.0
-offset_top = 424.0
-offset_right = 469.034
-offset_bottom = 540.0
+offset_left = 327.33
+offset_top = 429.5
+offset_right = 484.37
+offset_bottom = 545.5
 texture = ExtResource("1_gdyby")
 expand_mode = 1
 
 [node name="RetryButton" type="TextureButton" parent="." unique_id=834805698]
 layout_mode = 0
-offset_left = 626.0
-offset_top = 402.0
-offset_right = 806.0
-offset_bottom = 488.0
+offset_left = 641.33
+offset_top = 408.0
+offset_right = 821.33
+offset_bottom = 494.0
 texture_normal = ExtResource("6_n2tex")
 ignore_texture_size = true
 stretch_mode = 0
 
 [node name="InfoLabel" type="Label" parent="." unique_id=1425367891]
 layout_mode = 0
-offset_left = 405.0
-offset_top = 377.0
-offset_right = 845.0
-offset_bottom = 403.0
+offset_left = 415.0
+offset_top = 378.0
+offset_right = 865.0
+offset_bottom = 404.0
 theme_override_colors/font_color = Color(0.45882353, 0.2627451, 0.12156863, 1)
 theme_override_font_sizes/font_size = 18
 text = "Level 1  •  Bintang: 0/3  •  Nyawa: 3/3"
@@ -160,10 +161,10 @@ vertical_alignment = 1
 
 [node name="MenuButton" type="TextureButton" parent="." unique_id=1425367892]
 layout_mode = 0
-offset_left = 540.0
-offset_top = 490.0
-offset_right = 710.0
-offset_bottom = 544.0
+offset_left = 555.0
+offset_top = 498.0
+offset_right = 725.0
+offset_bottom = 550.0
 texture_normal = ExtResource("7_menu")
 ignore_texture_size = true
 stretch_mode = 5
