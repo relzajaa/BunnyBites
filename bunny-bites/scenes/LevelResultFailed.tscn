@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bcdqxg1xcuih8" path="res://assets/ui/UI_Ulangi_V1.png" id="6_ti6mp"]
 [ext_resource type="Texture2D" uid="uid://dc4ff8x2xk31p" path="res://assets/ui/UI_Teks Coba Lagi_V1.png" id="7_c36je"]
 [ext_resource type="Texture2D" uid="uid://dm34u8vpl1sw1" path="res://assets/ui/Settings/btn_keluar.png" id="8_menu"]
+[ext_resource type="Material" uid="uid://popupblurmat01" path="res://shaders/popup_blur_material.tres" id="9_blur"]
 
 [node name="LevelResultFailed" type="Control" unique_id=822665355]
 layout_mode = 3
@@ -26,6 +27,7 @@ texture = ExtResource("2_5v1yb")
 expand_mode = 1
 
 [node name="DimBackground" type="ColorRect" parent="." unique_id=421541241]
+material = ExtResource("9_blur")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,7 +38,7 @@ offset_right = 1.0
 offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.19607843)
+color = Color(1, 1, 1, 1)
 
 [node name="LeafRightTop" type="TextureRect" parent="." unique_id=2071836771]
 layout_mode = 0

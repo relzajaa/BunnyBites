@@ -5,10 +5,10 @@ signal restart_requested
 signal settings_requested
 signal main_menu_requested
 
-@onready var resume_button: Button = $PanelBox/BtnResume
-@onready var restart_button: Button = $PanelBox/BtnRestart
-@onready var settings_button: Button = $PanelBox/BtnSettings
-@onready var main_menu_button: Button = $PanelBox/BtnMainMenu
+@onready var resume_button: BaseButton = $PanelBox/BtnResume
+@onready var restart_button: BaseButton = $PanelBox/BtnRestart
+@onready var settings_button: BaseButton = $PanelBox/BtnSettings
+@onready var main_menu_button: BaseButton = $PanelBox/BtnMainMenu
 
 
 func _ready() -> void:
@@ -37,28 +37,17 @@ func _make_button_style(bg: Color, border: Color) -> StyleBoxFlat:
 
 
 func _apply_button_styles() -> void:
-	var buttons := [resume_button, restart_button, settings_button, main_menu_button]
-	for i in range(buttons.size()):
-		var btn: Button = buttons[i]
+	for btn in [resume_button, restart_button, settings_button, main_menu_button]:
 		if btn == null:
 			continue
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		if btn == main_menu_button:
-			btn.add_theme_stylebox_override("normal", _make_button_style(Color("#F05D72"), Color("#8F2638")))
-			btn.add_theme_stylebox_override("hover", _make_button_style(Color("#E0495F"), Color("#781D2D")))
-			btn.add_theme_stylebox_override("pressed", _make_button_style(Color("#C93A4F"), Color("#781D2D")))
-			btn.add_theme_color_override("font_color", Color.WHITE)
-		elif btn == resume_button:
-			btn.add_theme_stylebox_override("normal", _make_button_style(Color("#69C44B"), Color("#2E6D1B")))
-			btn.add_theme_stylebox_override("hover", _make_button_style(Color("#5AB33D"), Color("#235714")))
-			btn.add_theme_stylebox_override("pressed", _make_button_style(Color("#4B9C31"), Color("#235714")))
-			btn.add_theme_color_override("font_color", Color.WHITE)
-		else:
-			btn.add_theme_stylebox_override("normal", _make_button_style(Color("#FFF9E9"), Color("#985522")))
-			btn.add_theme_stylebox_override("hover", _make_button_style(Color("#FFE5B7"), Color("#7D4418")))
-			btn.add_theme_stylebox_override("pressed", _make_button_style(Color("#F5D49E"), Color("#7D4418")))
-			btn.add_theme_color_override("font_color", Color("#75431F"))
+	if settings_button is Button:
+		var sb := settings_button as Button
+		sb.add_theme_stylebox_override("normal", _make_button_style(Color("#FFF9E9"), Color("#985522")))
+		sb.add_theme_stylebox_override("hover", _make_button_style(Color("#FFE5B7"), Color("#7D4418")))
+		sb.add_theme_stylebox_override("pressed", _make_button_style(Color("#F5D49E"), Color("#7D4418")))
+		sb.add_theme_color_override("font_color", Color("#75431F"))
 
 
 func open_popup() -> void:

@@ -3,6 +3,22 @@
 [ext_resource type="Script" path="res://scenes/pause_popup.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://b2f3wrnx8hrsg" path="res://assets/ui/Settings/panel_bg.png" id="2_panel"]
 [ext_resource type="Texture2D" uid="uid://bmaec4mqrr81g" path="res://assets/props/Props_Daun Kecil_V1.png" id="3_leaf"]
+[ext_resource type="Texture2D" uid="uid://c3obfubu1x4c0" path="res://assets/ui/UI_Lanjut_V1.png" id="4_lanjut"]
+[ext_resource type="Texture2D" uid="uid://bcdqxg1xcuih8" path="res://assets/ui/UI_Ulangi_V1.png" id="5_ulangi"]
+[ext_resource type="Texture2D" uid="uid://dm34u8vpl1sw1" path="res://assets/ui/Settings/btn_keluar.png" id="6_keluar"]
+[ext_resource type="Material" uid="uid://popupblurmat01" path="res://shaders/popup_blur_material.tres" id="7_blur"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
+bg_color = Color(0.9019608, 0.45490196, 0.13333334, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.4392157, 0.1882353, 0.043137256, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
 
 [node name="PausePopup" type="Control"]
 process_mode = 2
@@ -16,86 +32,120 @@ grow_vertical = 2
 script = ExtResource("1_script")
 
 [node name="Dimmer" type="ColorRect" parent="."]
+material = ExtResource("7_blur")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.45)
+color = Color(1, 1, 1, 1)
 
 [node name="PanelBox" type="TextureRect" parent="."]
 layout_mode = 0
 offset_left = 365.0
-offset_top = 115.0
+offset_top = 135.0
 offset_right = 915.0
-offset_bottom = 595.0
+offset_bottom = 585.0
 texture = ExtResource("2_panel")
 expand_mode = 1
 
+[node name="LeafTopLeft" type="TextureRect" parent="PanelBox"]
+layout_mode = 0
+offset_left = -35.0
+offset_top = 42.0
+offset_right = 85.0
+offset_bottom = 136.0
+texture = ExtResource("3_leaf")
+expand_mode = 1
+
+[node name="LeafTopRight" type="TextureRect" parent="PanelBox"]
+layout_mode = 0
+offset_left = 465.0
+offset_top = 42.0
+offset_right = 585.0
+offset_bottom = 136.0
+texture = ExtResource("3_leaf")
+expand_mode = 1
+flip_h = true
+
 [node name="LeafLeft" type="TextureRect" parent="PanelBox"]
 layout_mode = 0
-offset_left = -52.0
-offset_top = 345.0
-offset_right = 88.0
-offset_bottom = 455.0
+offset_left = -48.0
+offset_top = 325.0
+offset_right = 92.0
+offset_bottom = 435.0
 texture = ExtResource("3_leaf")
 expand_mode = 1
 
 [node name="LeafRight" type="TextureRect" parent="PanelBox"]
 layout_mode = 0
-offset_left = 462.0
-offset_top = 345.0
-offset_right = 602.0
-offset_bottom = 455.0
+offset_left = 458.0
+offset_top = 325.0
+offset_right = 598.0
+offset_bottom = 435.0
 texture = ExtResource("3_leaf")
 expand_mode = 1
 flip_h = true
 
-[node name="TitleLabel" type="Label" parent="PanelBox"]
+[node name="TitleBanner" type="Panel" parent="PanelBox"]
 layout_mode = 0
-offset_left = 75.0
-offset_top = 48.0
-offset_right = 475.0
-offset_bottom = 108.0
-theme_override_colors/font_color = Color(0.45882353, 0.2627451, 0.12156863, 1)
-theme_override_font_sizes/font_size = 42
-text = "PAUSED"
+offset_left = 130.0
+offset_top = -22.0
+offset_right = 420.0
+offset_bottom = 58.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
+
+[node name="TitleLabel" type="Label" parent="PanelBox/TitleBanner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.36078432, 0.14509805, 0.02745098, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 44
+text = "PAUSE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BtnResume" type="Button" parent="PanelBox"]
+[node name="BtnResume" type="TextureButton" parent="PanelBox"]
 layout_mode = 0
-offset_left = 125.0
-offset_top = 132.0
-offset_right = 425.0
-offset_bottom = 192.0
-theme_override_font_sizes/font_size = 24
-text = "RESUME"
+offset_left = 72.0
+offset_top = 122.0
+offset_right = 266.0
+offset_bottom = 204.0
+texture_normal = ExtResource("4_lanjut")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="BtnRestart" type="Button" parent="PanelBox"]
+[node name="BtnRestart" type="TextureButton" parent="PanelBox"]
 layout_mode = 0
-offset_left = 125.0
-offset_top = 208.0
-offset_right = 425.0
-offset_bottom = 268.0
-theme_override_font_sizes/font_size = 24
-text = "RESTART LEVEL"
+offset_left = 284.0
+offset_top = 122.0
+offset_right = 478.0
+offset_bottom = 204.0
+texture_normal = ExtResource("5_ulangi")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="BtnSettings" type="Button" parent="PanelBox"]
 layout_mode = 0
-offset_left = 125.0
-offset_top = 284.0
-offset_right = 425.0
-offset_bottom = 344.0
-theme_override_font_sizes/font_size = 24
-text = "SETTINGS"
+offset_left = 150.0
+offset_top = 224.0
+offset_right = 400.0
+offset_bottom = 276.0
+theme_override_font_sizes/font_size = 21
+text = "PENGATURAN"
 
-[node name="BtnMainMenu" type="Button" parent="PanelBox"]
+[node name="BtnMainMenu" type="TextureButton" parent="PanelBox"]
 layout_mode = 0
-offset_left = 125.0
-offset_top = 360.0
-offset_right = 425.0
-offset_bottom = 420.0
-theme_override_font_sizes/font_size = 24
-text = "MAIN MENU"
+offset_left = 175.0
+offset_top = 294.0
+offset_right = 375.0
+offset_bottom = 368.0
+texture_normal = ExtResource("6_keluar")
+ignore_texture_size = true
+stretch_mode = 5

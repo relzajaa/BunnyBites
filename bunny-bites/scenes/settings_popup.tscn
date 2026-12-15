@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://b5ici5m78jdgi" path="res://assets/ui/Settings/icon_music.png" id="8_a32x0"]
 [ext_resource type="Texture2D" uid="uid://bxk83t2xt25tq" path="res://assets/ui/Settings/label_musik_latar.png" id="9_dtibg"]
 [ext_resource type="Texture2D" uid="uid://dm34u8vpl1sw1" path="res://assets/ui/Settings/btn_keluar.png" id="10_38pw1"]
+[ext_resource type="Material" path="res://shaders/popup_blur_material.tres" id="11_blur"]
 
 [node name="SettingsPopup" type="Control" unique_id=1794365535]
 visible = false
@@ -23,13 +24,14 @@ grow_vertical = 2
 script = ExtResource("1_odsp4")
 
 [node name="Dimmer" type="ColorRect" parent="." unique_id=1578085245]
+material = ExtResource("11_blur")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.003921569)
+color = Color(1, 1, 1, 1)
 
 [node name="LeafDecor3" type="TextureRect" parent="." unique_id=1017736233]
 layout_mode = 1

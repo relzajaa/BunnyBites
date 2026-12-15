@@ -1,4 +1,9 @@
-res://scenes/bunny.tscn
-res://scripts/game_manager.gd
-res://scripts/audio_manager.gd
-res://scenes/LevelResult.tscn
+res://main_menu.gd
+res://scenes/pause_popup.gd
+res://scenes/pause_popup.tscn
+res://scripts/game_controller.gd
+res://scripts/hud.gd
+res://main_menu.tscn
+res://scenes/LevelResultFailed.tscn
+res://scenes/LevelResultSuccess.tscn
+res://scenes/settings_popup.tscn

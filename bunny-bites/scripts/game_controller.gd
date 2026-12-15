@@ -9,6 +9,7 @@ extends CanvasLayer
 @onready var result_failed: Control = $LevelResultFailed
 
 var _result_shown: bool = false
+var _opened_settings_from_pause: bool = false
 
 
 func _ready() -> void:
@@ -36,8 +37,11 @@ func _ready() -> void:
 	if result_failed:
 		result_failed.visible = false
 
-	if hud and hud.has_signal("pause_requested"):
-		hud.pause_requested.connect(_on_pause_requested)
+	if hud:
+		if hud.has_signal("pause_requested"):
+			hud.pause_requested.connect(_on_pause_requested)
+		if hud.has_signal("settings_requested"):
+			hud.settings_requested.connect(_on_hud_settings_requested)
 
 	if arena:
 		if arena.has_signal("level_won"):
@@ -110,13 +114,34 @@ func _on_restart_requested() -> void:
 
 
 func _on_settings_requested() -> void:
+	_opened_settings_from_pause = true
+	if settings_popup and settings_popup.has_method("open_popup"):
+		settings_popup.open_popup()
+
+
+func _on_hud_settings_requested() -> void:
+	if _result_shown or get_tree().paused:
+		return
+	_opened_settings_from_pause = false
+	get_tree().paused = true
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio and audio.has_method("set_paused"):
+		audio.set_paused(true)
 	if settings_popup and settings_popup.has_method("open_popup"):
 		settings_popup.open_popup()
 
 
 func _on_settings_closed() -> void:
-	if get_tree().paused and not _result_shown and pause_popup and pause_popup.has_method("open_popup"):
-		pause_popup.open_popup()
+	if _result_shown:
+		return
+	if _opened_settings_from_pause:
+		if get_tree().paused and pause_popup and pause_popup.has_method("open_popup"):
+			pause_popup.open_popup()
+	else:
+		get_tree().paused = false
+		var audio := get_node_or_null("/root/AudioManager")
+		if audio and audio.has_method("set_paused"):
+			audio.set_paused(false)
 
 
 func _on_main_menu_requested() -> void:

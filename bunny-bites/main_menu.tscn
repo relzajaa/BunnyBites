@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://bd5fgtstgi04" path="res://assets/ui/Btn Play.png" id="5_nlkkf"]
 [ext_resource type="Texture2D" uid="uid://c60vgnfgp5lnh" path="res://assets/ui/Btn Settings.png" id="8_0o4t1"]
 [ext_resource type="PackedScene" uid="uid://6egfk63rfi0r" path="res://scenes/settings_popup.tscn" id="9_dy7ct"]
+[ext_resource type="Texture2D" uid="uid://c4rsitnof8c37" path="res://assets/ui/Btn Music.png" id="10_music"]
+[ext_resource type="Texture2D" uid="uid://bxg2yrx41hls7" path="res://assets/ui/Btn Sound.png" id="11_sound"]
 
 [node name="MainMenu" type="Control" unique_id=153333171]
 layout_mode = 3
@@ -69,14 +71,28 @@ stretch_mode = 5
 
 [node name="TopRightButtons" type="HBoxContainer" parent="." unique_id=1297377341]
 layout_mode = 0
-offset_left = 1155.0
-offset_top = 8.0
-offset_right = 1487.0
-offset_bottom = 125.0
+offset_left = 930.0
+offset_top = 12.0
+offset_right = 1262.0
+offset_bottom = 129.0
 theme_override_constants/separation = -10
+
+[node name="BtnMusic" type="TextureButton" parent="TopRightButtons" unique_id=1297377342]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("10_music")
+
+[node name="BtnSound" type="TextureButton" parent="TopRightButtons" unique_id=1297377343]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("11_sound")
 
 [node name="BtnSettings" type="TextureButton" parent="TopRightButtons" unique_id=336875043]
 layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("8_0o4t1")
 
 [node name="SettingsPopup" parent="." unique_id=1794365535 instance=ExtResource("9_dy7ct")]

@@ -24,6 +24,14 @@ const ICON_BACKWARD = preload(
     "res://assets/props/IkonMundur.png"
 )
 
+const ICON_LEAF = preload(
+    "res://assets/props/Props_Daun Kecil_V1.png"
+)
+
+const ICON_SETTINGS = preload(
+    "res://assets/ui/Btn Settings.png"
+)
+
 const COLOR_STAR_ACTIVE = Color("#F5B52E")
 const COLOR_HEART_ACTIVE = Color("#E84F68")
 const COLOR_INDICATOR_INACTIVE = Color("#CBB597")
@@ -35,6 +43,7 @@ const ALPHA_INDICATOR_INACTIVE = 0.45
 # ==========================================
 
 signal pause_requested
+signal settings_requested
 
 const MAX_COMMANDS = 7
 
@@ -59,7 +68,9 @@ var _displayed_lives: int = 3
 
 var level_label: Label
 var pause_button: Button
+var settings_button: TextureButton
 var clear_button: Button
+var active_command_index: int = -1
 
 
 # ==========================================
@@ -281,30 +292,51 @@ func build_top_bar() -> void:
 	)
 
 
-	# PAUSE
+	# PAUSE (ikon bundar serasi dengan tombol Settings)
 	pause_button = Button.new()
 	pause_button.name = "BtnPause"
-	pause_button.text = "⏸ PAUSE"
-	pause_button.position = Vector2(1110, 20)
-	pause_button.size = Vector2(120, 55)
+	pause_button.text = "||"
+	pause_button.position = Vector2(1112, 20)
+	pause_button.size = Vector2(56, 56)
 	pause_button.focus_mode = Control.FOCUS_NONE
 	pause_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	pause_button.add_theme_font_size_override("font_size", 18)
-	pause_button.add_theme_color_override("font_color", Color("#75431F"))
+	pause_button.add_theme_font_size_override("font_size", 22)
+	pause_button.add_theme_color_override("font_color", Color("#8C4012"))
 	pause_button.add_theme_stylebox_override(
 		"normal",
-		make_style(Color("#FFF0D2"), Color("#985522"), 17)
+		_make_round_style(Color("#FFF5DC"), Color("#75330D"))
 	)
 	pause_button.add_theme_stylebox_override(
 		"hover",
-		make_style(Color("#FFE5B7"), Color("#7D4418"), 17)
+		_make_round_style(Color("#FFE7B8"), Color("#5C2507"))
 	)
 	pause_button.add_theme_stylebox_override(
 		"pressed",
-		make_style(Color("#F5D49E"), Color("#7D4418"), 17)
+		_make_round_style(Color("#F2D29A"), Color("#5C2507"))
 	)
 	pause_button.pressed.connect(_on_pause_pressed)
 	ui_root.add_child(pause_button)
+
+	# SETTINGS (ikon gear dari aset UI)
+	settings_button = TextureButton.new()
+	settings_button.name = "BtnSettings"
+	settings_button.texture_normal = ICON_SETTINGS
+	settings_button.texture_hover = ICON_SETTINGS
+	settings_button.texture_pressed = ICON_SETTINGS
+	settings_button.ignore_texture_size = true
+	settings_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	settings_button.position = Vector2(1176, 17)
+	settings_button.size = Vector2(62, 62)
+	settings_button.focus_mode = Control.FOCUS_NONE
+	settings_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	settings_button.pressed.connect(_on_settings_pressed)
+	ui_root.add_child(settings_button)
+
+
+func _make_round_style(bg_color: Color, border_color: Color) -> StyleBoxFlat:
+	var s := make_style(bg_color, border_color, 28)
+	s.set_border_width_all(4)
+	return s
 
 
 # ==========================================
@@ -315,17 +347,50 @@ func build_command_panel() -> void:
 
 	var panel = create_panel(
 		ui_root,
-		Vector2(700, 120),
-		Vector2(260, 480)
+		Vector2(700, 128),
+		Vector2(260, 472)
 	)
 
-	create_label(
-		panel,
+	# Dekorasi daun kiri & kanan pada header SUSUN PERINTAH (sesuai mockup Canva)
+	var leaf_left := TextureRect.new()
+	leaf_left.texture = ICON_LEAF
+	leaf_left.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	leaf_left.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	leaf_left.position = Vector2(-18, -14)
+	leaf_left.size = Vector2(46, 38)
+	leaf_left.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(leaf_left)
+
+	var leaf_right := TextureRect.new()
+	leaf_right.texture = ICON_LEAF
+	leaf_right.flip_h = true
+	leaf_right.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	leaf_right.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	leaf_right.position = Vector2(232, -14)
+	leaf_right.size = Vector2(46, 38)
+	leaf_right.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(leaf_right)
+
+	# Banner oranye header SUSUN PERINTAH (sesuai mockup Canva)
+	var header_banner := Panel.new()
+	header_banner.position = Vector2(14, -14)
+	header_banner.size = Vector2(232, 46)
+	header_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var banner_style := make_style(Color("#E67422"), Color("#70320B"), 18)
+	banner_style.set_border_width_all(3)
+	header_banner.add_theme_stylebox_override("panel", banner_style)
+	panel.add_child(header_banner)
+
+	var header_label := create_label(
+		header_banner,
 		"SUSUN PERINTAH",
-		Vector2(10, 8),
-		Vector2(240, 38),
-		22
+		Vector2.ZERO,
+		Vector2(232, 46),
+		20
 	)
+	header_label.add_theme_color_override("font_color", Color.WHITE)
+	header_label.add_theme_color_override("font_outline_color", Color("#5C2507"))
+	header_label.add_theme_constant_override("outline_size", 4)
 
 
 	# Membuat 7 slot interaktif
@@ -335,7 +400,7 @@ func build_command_panel() -> void:
 
 		slot.position = Vector2(
 			16,
-			55 + (i * 57)
+			46 + (i * 58)
 		)
 
 		slot.size = Vector2(228, 45)
@@ -355,6 +420,11 @@ func build_command_panel() -> void:
 		slot.add_theme_color_override(
 			"font_hover_color",
 			Color("#A65B26")
+		)
+
+		slot.add_theme_color_override(
+			"font_disabled_color",
+			Color("#5C2D0C")
 		)
 
 		slot.add_theme_stylebox_override(
@@ -554,6 +624,12 @@ func _on_pause_pressed() -> void:
 	pause_requested.emit()
 
 
+func _on_settings_pressed() -> void:
+
+	_play_click()
+	settings_requested.emit()
+
+
 func _add_left() -> void:
 
 	add_command("KIRI")
@@ -624,16 +700,28 @@ func _remove_command_at(index: int) -> void:
 func update_command_slots() -> void:
 
 	for i in range(MAX_COMMANDS):
+		var slot := slot_buttons[i]
+		var is_active_step := (i == active_command_index)
 
 		if i < commands.size():
-
-			slot_buttons[i].text = (
-				str(i + 1) + ".   " + commands[i]
-			)
-
+			slot.text = str(i + 1) + ".   " + commands[i]
 		else:
+			slot.text = "Letakkan di sini"
 
-			slot_buttons[i].text = "Letakkan di sini"
+		if is_active_step:
+			var active_style := make_style(Color("#FFE082"), Color("#C76314"), 12)
+			active_style.set_border_width_all(3)
+			slot.add_theme_stylebox_override("normal", active_style)
+			slot.add_theme_stylebox_override("disabled", active_style)
+		else:
+			slot.add_theme_stylebox_override(
+				"normal",
+				make_style(Color("#FFF9E9"), Color("#C78B45"), 12)
+			)
+			slot.add_theme_stylebox_override(
+				"disabled",
+				make_style(Color("#F6ECD4"), Color("#C78B45"), 12)
+			)
 
 
 # ==========================================
@@ -662,15 +750,20 @@ func _run_program() -> void:
 	print("       PROGRAM DIMULAI")
 	print("================================")
 
-	for command in commands:
+	for idx in range(commands.size()):
 
 		if arena.game_over or arena.level_completed:
 			break
 
-		await arena.move_command(command)
+		active_command_index = idx
+		update_command_slots()
+
+		await arena.move_command(commands[idx])
 
 		refresh_status()
 
+	active_command_index = -1
+	update_command_slots()
 	print("Program selesai!")
 
 	is_program_running = false

@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://popupblurmat01"]
+
+[ext_resource type="Shader" path="res://shaders/popup_blur.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/blur_radius = 4.5
+shader_parameter/tint_color = Color(0, 0, 0, 0.28)
