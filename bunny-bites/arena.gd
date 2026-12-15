@@ -36,6 +36,15 @@ const MAX_STARS: int = 3
 
 signal lives_changed(current_lives: int, max_lives: int)
 signal stars_changed(collected: int, max_stars: int)
+signal level_won(level_num: int, stars: int, remaining_lives: int)
+signal level_failed(level_num: int, stars: int, remaining_lives: int)
+
+var level_number: int = 1
+var start_cell: Vector2i = START_CELL
+var star_cells: Array[Vector2i] = [STAR_1_CELL, STAR_2_CELL, STAR_3_CELL]
+var hole_cells: Array[Vector2i] = [HOLE_CELL]
+var water_cells: Array[Vector2i] = [WATER_CELL]
+var carrot_cell: Vector2i = CARROT_CELL
 
 var current_cell: Vector2i = START_CELL
 
@@ -56,6 +65,7 @@ var collected_stars: int = 0:
 var is_executing: bool = false
 var game_over: bool = false
 var level_completed: bool = false
+var _result_emitted: bool = false
 
 
 # ==========================================
@@ -79,9 +89,11 @@ var level_completed: bool = false
 
 func _ready() -> void:
 
-	current_cell = START_CELL
+	_load_level_data()
 
-	bunny.position = cell_to_position(START_CELL)
+	current_cell = start_cell
+
+	bunny.position = cell_to_position(start_cell)
 	bunny.z_index = 5
 
 	bunny.set_idle_direction("MAJU")
@@ -89,10 +101,39 @@ func _ready() -> void:
 	place_props()
 
 	print("================================")
-	print("       BUNNY BITES - LEVEL 1")
+	print("       BUNNY BITES - LEVEL ", level_number)
 	print("================================")
 
 	show_status()
+
+
+func _load_level_data() -> void:
+
+	var gm := get_node_or_null("/root/GameManager")
+	if gm == null or not gm.has_method("get_level_config"):
+		return
+
+	level_number = int(gm.current_level)
+	var cfg: Dictionary = gm.get_level_config(level_number)
+
+	start_cell = cfg.get("start", START_CELL)
+
+	var cfg_stars: Array = cfg.get("stars", [STAR_1_CELL, STAR_2_CELL, STAR_3_CELL])
+	star_cells.clear()
+	for cell in cfg_stars:
+		star_cells.append(cell)
+
+	var cfg_holes: Array = cfg.get("holes", [HOLE_CELL])
+	hole_cells.clear()
+	for cell in cfg_holes:
+		hole_cells.append(cell)
+
+	var cfg_waters: Array = cfg.get("waters", [WATER_CELL])
+	water_cells.clear()
+	for cell in cfg_waters:
+		water_cells.append(cell)
+
+	carrot_cell = cfg.get("carrot", CARROT_CELL)
 
 
 # ==========================================
@@ -114,16 +155,19 @@ func cell_to_position(cell: Vector2i) -> Vector2:
 func place_props() -> void:
 
 	# Posisi bintang
-	star_1.position = cell_to_position(STAR_1_CELL)
-	star_2.position = cell_to_position(STAR_2_CELL)
-	star_3.position = cell_to_position(STAR_3_CELL)
+	if star_cells.size() >= 3:
+		star_1.position = cell_to_position(star_cells[0])
+		star_2.position = cell_to_position(star_cells[1])
+		star_3.position = cell_to_position(star_cells[2])
 
 	# Posisi rintangan
-	hole.position = cell_to_position(HOLE_CELL)
-	water.position = cell_to_position(WATER_CELL)
+	if not hole_cells.is_empty():
+		hole.position = cell_to_position(hole_cells[0])
+	if not water_cells.is_empty():
+		water.position = cell_to_position(water_cells[0])
 
 	# Posisi wortel
-	carrot.position = cell_to_position(CARROT_CELL)
+	carrot.position = cell_to_position(carrot_cell)
 
 	# Ukuran bintang
 	star_1.scale = Vector2(0.045, 0.045)
@@ -192,6 +236,10 @@ func move_command(command: String) -> void:
 
 	print("Perintah: ", command)
 
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio and audio.has_method("play_hop"):
+		audio.play_hop()
+
 	# Menggerakkan kelinci
 	await bunny.move_to(
 		cell_to_position(next_cell),
@@ -212,7 +260,7 @@ func move_command(command: String) -> void:
 	collect_star()
 
 	# Memeriksa wortel
-	if current_cell == CARROT_CELL:
+	if current_cell == carrot_cell:
 
 		complete_level()
 
@@ -230,10 +278,7 @@ func move_command(command: String) -> void:
 
 func is_hazard(cell: Vector2i) -> bool:
 
-	return (
-		cell == HOLE_CELL
-		or cell == WATER_CELL
-	)
+	return cell in hole_cells or cell in water_cells
 
 
 # ==========================================
@@ -243,6 +288,10 @@ func is_hazard(cell: Vector2i) -> bool:
 func handle_hazard() -> void:
 
 	lives -= 1
+
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio and audio.has_method("play_hit"):
+		audio.play_hit()
 
 	print("")
 	print("KELINCI TERKENA RINTANGAN!")
@@ -259,10 +308,17 @@ func handle_hazard() -> void:
 		print("       GAME OVER")
 		print("==========================")
 
+		if not _result_emitted:
+			_result_emitted = true
+			var gm := get_node_or_null("/root/GameManager")
+			if gm and gm.has_method("record_level_failure"):
+				gm.record_level_failure(level_number, collected_stars, lives)
+			level_failed.emit(level_number, collected_stars, lives)
+
 		return
 
 	# Menunggu sebentar sebelum kembali
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout
 
 	# Mengembalikan kelinci ke titik awal
 	var respawn_tween = create_tween()
@@ -273,13 +329,13 @@ func handle_hazard() -> void:
 	respawn_tween.tween_property(
 		bunny,
 		"position",
-		cell_to_position(START_CELL),
+		cell_to_position(start_cell),
 		0.4
 	)
 
 	await respawn_tween.finished
 
-	current_cell = START_CELL
+	current_cell = start_cell
 
 	bunny.set_idle_direction("MAJU")
 
@@ -294,26 +350,36 @@ func handle_hazard() -> void:
 
 func collect_star() -> void:
 
-	if current_cell == STAR_1_CELL and star_1.visible:
+	var collected_now := false
+
+	if star_cells.size() >= 1 and current_cell == star_cells[0] and star_1.visible:
 
 		star_1.visible = false
 		collected_stars += 1
+		collected_now = true
 
 		print("Bintang pertama berhasil dikumpulkan!")
 
-	elif current_cell == STAR_2_CELL and star_2.visible:
+	elif star_cells.size() >= 2 and current_cell == star_cells[1] and star_2.visible:
 
 		star_2.visible = false
 		collected_stars += 1
+		collected_now = true
 
 		print("Bintang kedua berhasil dikumpulkan!")
 
-	elif current_cell == STAR_3_CELL and star_3.visible:
+	elif star_cells.size() >= 3 and current_cell == star_cells[2] and star_3.visible:
 
 		star_3.visible = false
 		collected_stars += 1
+		collected_now = true
 
 		print("Bintang ketiga berhasil dikumpulkan!")
+
+	if collected_now:
+		var audio := get_node_or_null("/root/AudioManager")
+		if audio and audio.has_method("play_star"):
+			audio.play_star()
 
 	show_status()
 
@@ -352,6 +418,13 @@ func complete_level() -> void:
 
 	print("Selamat! Kelinci mendapatkan wortel!")
 
+	if not _result_emitted:
+		_result_emitted = true
+		var gm := get_node_or_null("/root/GameManager")
+		if gm and gm.has_method("record_level_completion"):
+			gm.record_level_completion(level_number, collected_stars, lives)
+		level_won.emit(level_number, collected_stars, lives)
+
 
 # ==========================================
 # 12. INFORMASI PERMAINAN
@@ -372,7 +445,7 @@ func show_status() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 
-	if is_executing or game_over or level_completed:
+	if is_executing or game_over or level_completed or get_tree().paused:
 		return
 
 	if event.is_action_pressed("ui_up"):

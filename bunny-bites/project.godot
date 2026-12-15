@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 MCPRuntimeServer="*res://addons/godot_mcp_toolkit/runtime/mcp_runtime_server.gd"
+GameManager="*uid://dalos1udsox0x"
+AudioManager="*uid://c0pwuauxeh2e"
 
 [display]
 

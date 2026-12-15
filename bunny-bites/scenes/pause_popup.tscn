@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://pausepopup01"]
+
+[ext_resource type="Script" path="res://scenes/pause_popup.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b2f3wrnx8hrsg" path="res://assets/ui/Settings/panel_bg.png" id="2_panel"]
+[ext_resource type="Texture2D" uid="uid://bmaec4mqrr81g" path="res://assets/props/Props_Daun Kecil_V1.png" id="3_leaf"]
+
+[node name="PausePopup" type="Control"]
+process_mode = 2
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="PanelBox" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 365.0
+offset_top = 115.0
+offset_right = 915.0
+offset_bottom = 595.0
+texture = ExtResource("2_panel")
+expand_mode = 1
+
+[node name="LeafLeft" type="TextureRect" parent="PanelBox"]
+layout_mode = 0
+offset_left = -52.0
+offset_top = 345.0
+offset_right = 88.0
+offset_bottom = 455.0
+texture = ExtResource("3_leaf")
+expand_mode = 1
+
+[node name="LeafRight" type="TextureRect" parent="PanelBox"]
+layout_mode = 0
+offset_left = 462.0
+offset_top = 345.0
+offset_right = 602.0
+offset_bottom = 455.0
+texture = ExtResource("3_leaf")
+expand_mode = 1
+flip_h = true
+
+[node name="TitleLabel" type="Label" parent="PanelBox"]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 48.0
+offset_right = 475.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.45882353, 0.2627451, 0.12156863, 1)
+theme_override_font_sizes/font_size = 42
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnResume" type="Button" parent="PanelBox"]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 132.0
+offset_right = 425.0
+offset_bottom = 192.0
+theme_override_font_sizes/font_size = 24
+text = "RESUME"
+
+[node name="BtnRestart" type="Button" parent="PanelBox"]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 208.0
+offset_right = 425.0
+offset_bottom = 268.0
+theme_override_font_sizes/font_size = 24
+text = "RESTART LEVEL"
+
+[node name="BtnSettings" type="Button" parent="PanelBox"]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 284.0
+offset_right = 425.0
+offset_bottom = 344.0
+theme_override_font_sizes/font_size = 24
+text = "SETTINGS"
+
+[node name="BtnMainMenu" type="Button" parent="PanelBox"]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 360.0
+offset_right = 425.0
+offset_bottom = 420.0
+theme_override_font_sizes/font_size = 24
+text = "MAIN MENU"

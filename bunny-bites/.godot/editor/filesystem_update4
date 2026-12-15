@@ -1,1 +1,4 @@
 res://scenes/bunny.tscn
+res://scripts/game_manager.gd
+res://scripts/audio_manager.gd
+res://scenes/LevelResult.tscn

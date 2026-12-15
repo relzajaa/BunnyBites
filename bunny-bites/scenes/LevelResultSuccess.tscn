@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cjeii1l24ow5q" path="res://assets/props/Bintang.png" id="4_4lpl5"]
 [ext_resource type="Texture2D" uid="uid://c3obfubu1x4c0" path="res://assets/ui/UI_Lanjut_V1.png" id="5_0voup"]
 [ext_resource type="Texture2D" uid="uid://bcdqxg1xcuih8" path="res://assets/ui/UI_Ulangi_V1.png" id="6_n2tex"]
+[ext_resource type="Texture2D" uid="uid://dm34u8vpl1sw1" path="res://assets/ui/Settings/btn_keluar.png" id="7_menu"]
 
 [node name="LevelResultSuccess" type="Control" unique_id=822665355]
 layout_mode = 3
@@ -143,5 +144,28 @@ texture_normal = ExtResource("6_n2tex")
 ignore_texture_size = true
 stretch_mode = 0
 
+[node name="InfoLabel" type="Label" parent="." unique_id=1425367891]
+layout_mode = 0
+offset_left = 405.0
+offset_top = 377.0
+offset_right = 845.0
+offset_bottom = 403.0
+theme_override_colors/font_color = Color(0.45882353, 0.2627451, 0.12156863, 1)
+theme_override_font_sizes/font_size = 18
+text = "Level 1  •  Bintang: 0/3  •  Nyawa: 3/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButton" type="TextureButton" parent="." unique_id=1425367892]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 490.0
+offset_right = 710.0
+offset_bottom = 544.0
+texture_normal = ExtResource("7_menu")
+ignore_texture_size = true
+stretch_mode = 5
+
 [connection signal="pressed" from="ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]

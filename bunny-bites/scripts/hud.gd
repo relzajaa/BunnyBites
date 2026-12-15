@@ -34,6 +34,8 @@ const ALPHA_INDICATOR_INACTIVE = 0.45
 # 2. PENGATURAN HUD
 # ==========================================
 
+signal pause_requested
+
 const MAX_COMMANDS = 7
 
 var commands: Array[String] = []
@@ -55,6 +57,8 @@ var heart_icons: Array[Label] = []
 var _displayed_stars: int = 0
 var _displayed_lives: int = 3
 
+var level_label: Label
+var pause_button: Button
 var clear_button: Button
 
 
@@ -205,9 +209,13 @@ func build_top_bar() -> void:
 		Vector2(105, 55)
 	)
 
-	create_label(
+	var current_lvl := 1
+	if arena != null and "level_number" in arena:
+		current_lvl = int(arena.level_number)
+
+	level_label = create_label(
 		level_panel,
-		"Lv. 1",
+		"Lv. " + str(current_lvl),
 		Vector2.ZERO,
 		Vector2(105, 55),
 		25
@@ -271,6 +279,32 @@ func build_top_bar() -> void:
 		Vector2(64, 55),
 		22
 	)
+
+
+	# PAUSE
+	pause_button = Button.new()
+	pause_button.name = "BtnPause"
+	pause_button.text = "⏸ PAUSE"
+	pause_button.position = Vector2(1110, 20)
+	pause_button.size = Vector2(120, 55)
+	pause_button.focus_mode = Control.FOCUS_NONE
+	pause_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	pause_button.add_theme_font_size_override("font_size", 18)
+	pause_button.add_theme_color_override("font_color", Color("#75431F"))
+	pause_button.add_theme_stylebox_override(
+		"normal",
+		make_style(Color("#FFF0D2"), Color("#985522"), 17)
+	)
+	pause_button.add_theme_stylebox_override(
+		"hover",
+		make_style(Color("#FFE5B7"), Color("#7D4418"), 17)
+	)
+	pause_button.add_theme_stylebox_override(
+		"pressed",
+		make_style(Color("#F5D49E"), Color("#7D4418"), 17)
+	)
+	pause_button.pressed.connect(_on_pause_pressed)
+	ui_root.add_child(pause_button)
 
 
 # ==========================================
@@ -507,6 +541,19 @@ func build_control_panel() -> void:
 # 12. MENAMBAHKAN PERINTAH
 # ==========================================
 
+func _play_click() -> void:
+
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio and audio.has_method("play_click"):
+		audio.play_click()
+
+
+func _on_pause_pressed() -> void:
+
+	_play_click()
+	pause_requested.emit()
+
+
 func _add_left() -> void:
 
 	add_command("KIRI")
@@ -541,6 +588,7 @@ func add_command(command: String) -> void:
 		return
 
 	commands.append(command)
+	_play_click()
 
 	update_command_slots()
 
@@ -562,6 +610,7 @@ func _remove_command_at(index: int) -> void:
 	var removed_command = commands[index]
 
 	commands.remove_at(index)
+	_play_click()
 
 	update_command_slots()
 
@@ -604,6 +653,7 @@ func _run_program() -> void:
 		print("Masukkan perintah terlebih dahulu!")
 		return
 
+	_play_click()
 	is_program_running = true
 
 	set_buttons_disabled(true)
@@ -663,6 +713,7 @@ func _clear_commands() -> void:
 		return
 
 	commands.clear()
+	_play_click()
 
 	update_command_slots()
 
