@@ -1,0 +1,16 @@
+# Godot cache & local editor files
+bunny-bites/.godot/
+.godot/
+
+# Local tooling / MCP config
+bunny-bites/.mcp.json
+.mcp.json
+
+# Plugin editor, tidak dipakai oleh game
+bunny-bites/addons/godot_mcp_toolkit/
+
+# OS / temporary files
+.DS_Store   # MacOS
+Thumbs.db   # Windows
+*.tmp       # Sementara
+*.bak       # Backup
