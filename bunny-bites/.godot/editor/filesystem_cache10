@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1797514095
+::res://::1797520304
 .mcp.json::JSON::-1::1797280066::0::1::::<><><>0<>0<><>::
 arena.gd::GDScript::1833807185344959137::1797517214::0::1::::<>Node2D<><>0<>0<><>::
 default_bus_layout.tres::AudioBusLayout::5715563299226804192::1797273025::0::1::::<><><>0<>0<><>::
@@ -243,18 +243,22 @@ Frame-6.png::CompressedTexture2D::7820371613700512824::1797096125::1797280020::1
 ::res://assets/environment/::1797280022
 gameplay.png::CompressedTexture2D::2852102817713739937::1797279753::1797280021::1::::<><><>0<>0<>2fce0c6086176f672756714002a2ac25<>res://.godot/imported/gameplay.png-8834b8e2cf0eec48908a009cc1f56894.ctex::
 Tiles.png::CompressedTexture2D::4167231109280015606::1797096125::1797280022::1::::<><><>0<>0<>c31a8e5a3d02affd6f226180881e1f4f<>res://.godot/imported/Tiles.png-b30085f535b231b100f9877763560e01.ctex::
-::res://assets/props/::1797291102
+::res://assets/props/::1797520043
 Bintang.png::CompressedTexture2D::5413299877304142788::1797096125::1797280021::1::::<><><>0<>0<>5b55e784b49a526b2ef49437c0eca2cb<>res://.godot/imported/Bintang.png-7b578a47759772b1ccb4e63b56a05cc1.ctex::
-IkonKanan.png::CompressedTexture2D::333167289379632576::1797096125::1797280021::1::::<><><>0<>0<>93d6ae51017b4ec302ad5755855c4079<>res://.godot/imported/IkonKanan.png-1c049ff0d64d75a6116ee12601e35ad9.ctex::
-IkonKiri.png::CompressedTexture2D::4156136673868903167::1797096125::1797280021::1::::<><><>0<>0<>729677eed890cfcbef1d214dae57950f<>res://.godot/imported/IkonKiri.png-17fa7c2285235fe178c9eae8758b8ea6.ctex::
-IkonMaju.png::CompressedTexture2D::2275858147678881856::1797096125::1797280021::1::::<><><>0<>0<>fdc7c7ad4fa5eb99922c101db7c62b53<>res://.godot/imported/IkonMaju.png-f7be5b833809fa6e8bb7a2b84636411f.ctex::
-IkonMulai.png::CompressedTexture2D::1938473984183882904::1797517232::1797517482::1::::<><><>0<>0<>5fb105f3946e69bc6757d1a6d36ba240<>res://.godot/imported/IkonMulai.png-7b74a1430f707de562b71e8caaff8f59.ctex::
+IkonAtas.png::CompressedTexture2D::1489761344241862090::1797519075::1797519106::1::::<><><>0<>0<>009daea346f4e915423d6854d3485f4d<>res://.godot/imported/IkonAtas.png-9b0baab8939a9f5b68f34c43f2b95217.ctex::
+IkonBawah.png::CompressedTexture2D::2459721386448652202::1797519076::1797519106::1::::<><><>0<>0<>f494af1295074efe860ae605315ff134<>res://.godot/imported/IkonBawah.png-d1f2220417996c8a1adf0f9cde64ff3c.ctex::
+IkonKanan.png::CompressedTexture2D::333167289379632576::1797519076::1797519106::1::::<><><>0<>0<>93d6ae51017b4ec302ad5755855c4079<>res://.godot/imported/IkonKanan.png-1c049ff0d64d75a6116ee12601e35ad9.ctex::
+IkonKiri.png::CompressedTexture2D::4156136673868903167::1797520000::1797520043::1::::<><><>0<>0<>729677eed890cfcbef1d214dae57950f<>res://.godot/imported/IkonKiri.png-17fa7c2285235fe178c9eae8758b8ea6.ctex::
+IkonMaju.png::CompressedTexture2D::2275858147678881856::1797518627::1797518861::1::::<><><>0<>0<>fdc7c7ad4fa5eb99922c101db7c62b53<>res://.godot/imported/IkonMaju.png-f7be5b833809fa6e8bb7a2b84636411f.ctex::
+IkonMulai.png::CompressedTexture2D::1938473984183882904::1797519074::1797519106::1::::<><><>0<>0<>5fb105f3946e69bc6757d1a6d36ba240<>res://.godot/imported/IkonMulai.png-7b74a1430f707de562b71e8caaff8f59.ctex::
 IkonMundur.png::CompressedTexture2D::7163630895775863760::1797290970::1797291102::1::::<><><>0<>0<>b13c6e88691b19c14191ffe3311c6857<>res://.godot/imported/IkonMundur.png-60b343b32e7e747e8e1b95307c92dedf.ctex::
 KubanganAir.png::CompressedTexture2D::2644653506793867314::1797096125::1797280022::1::::<><><>0<>0<>69e962d18c3a57ddb4b9a6fd0ff47ea5<>res://.godot/imported/KubanganAir.png-e860605671af0ebc4bedec30c5cb298d.ctex::
 Lubang.png::CompressedTexture2D::6880995833032670249::1797096125::1797280022::1::::<><><>0<>0<>f658ac37c80f533f167d466b56d5bca7<>res://.godot/imported/Lubang.png-f10791fbf3413d5b2c178ab8c26fc4c3.ctex::
 Props_Daun Kecil_V1.png::CompressedTexture2D::3228934789373564182::1797279753::1797280021::1::::<><><>0<>0<>7504898ec00d8fb238a67a4621386271<>res://.godot/imported/Props_Daun Kecil_V1.png-ea7f05abd8c24e53ba1ab42d893b2dca.ctex::
+UI_Panel_Wadah_Perintah.png::CompressedTexture2D::8715461099009152494::1797519050::1797519106::1::::<><><>0<>0<>d98de771136deab1165b55300f1c311e<>res://.godot/imported/UI_Panel_Wadah_Perintah.png-527bb230b09b575873c72ebffab6a908.ctex::
+UI_SUSUN_PERINTAH.png::CompressedTexture2D::3385487348920372348::1797519051::1797519106::1::::<><><>0<>0<>926c75849e0966410cb53035d71fab9d<>res://.godot/imported/UI_SUSUN_PERINTAH.png-58cf97931f699c749916a2bea826bd64.ctex::
 Wortel.png::CompressedTexture2D::6014598404531648051::1797096125::1797280022::1::::<><><>0<>0<>9839876b540d7e71f874f12b2446d5c3<>res://.godot/imported/Wortel.png-683fb0c75646f52bc271a60401e82ec3.ctex::
-::res://assets/ui/::1797280022
+::res://assets/ui/::1797519106
 Btn Music.png::CompressedTexture2D::6844520465599381048::1797273025::1797280019::1::::<><><>0<>0<>cdf5544c55ae866681a468ddd2b252a2<>res://.godot/imported/Btn Music.png-b9264ce5b463d3987a04abd9b69908d0.ctex::
 Btn Play.png::CompressedTexture2D::78212760987588847::1797273025::1797280019::1::::<><><>0<>0<>a67da33a92d7610b73209614f15ae199<>res://.godot/imported/Btn Play.png-6809dc44279c74bcec56d75410ea9d4a.ctex::
 Btn Settings.png::CompressedTexture2D::7001591426449649357::1797273025::1797280019::1::::<><><>0<>0<>78f901d44acdb9a1580e50ab5c67a026<>res://.godot/imported/Btn Settings.png-dab15648a9b3021bd7ef1c854390f460.ctex::
@@ -263,8 +267,12 @@ IndikatorBintang.png::CompressedTexture2D::1926597576713336232::1797096125::1797
 IndikatorHati.png::CompressedTexture2D::7202776343955655515::1797096125::1797280020::1::::<><><>0<>0<>3a27274fca017df6cfcffa49d8025885<>res://.godot/imported/IndikatorHati.png-85315f7cb60315595907d15215fc122c.ctex::
 Label Mulai Bermain.png::CompressedTexture2D::1060978249857439552::1797273025::1797280019::1::::<><><>0<>0<>7b1d356191ae57aa11bc2e6b2840cbe1<>res://.godot/imported/Label Mulai Bermain.png-1818a006075d12c75c86421cbfb52d28.ctex::
 Logo Bunny Bites.png::CompressedTexture2D::8208928189023888637::1797273025::1797280019::1::::<><><>0<>0<>68e241ff3969297ba4784377066b8fc5<>res://.godot/imported/Logo Bunny Bites.png-9383fba42680bca4d8f779b9199072de.ctex::
+UI_BGM_V1.png::CompressedTexture2D::1672772480166293667::1797518627::1797518861::1::::<><><>0<>0<>9637aed8f1d49735e36853e9f2b7b4b3<>res://.godot/imported/UI_BGM_V1.png-aa6bfde0ab00bd546a4882c9a0f06783.ctex::
 UI_Lanjut_V1.png::CompressedTexture2D::6767100976726434793::1797279753::1797280022::1::::<><><>0<>0<>667a1bc93cad5f316ae99c9e80b2e04e<>res://.godot/imported/UI_Lanjut_V1.png-6426f644581879edeb064ab116a183cd.ctex::
 UI_PAPAN SKOR_V1.png::CompressedTexture2D::7563961852201477919::1797279753::1797280020::1::::<><><>0<>0<>d842950a98eb48fda77b0720f6dc7248<>res://.godot/imported/UI_PAPAN SKOR_V1.png-13f44d9fc3f1e61792aa2a91086c7fa9.ctex::
+UI_PAPAN_SKOR_V1.png::CompressedTexture2D::263749782349486116::1797518627::1797518861::1::::<><><>0<>0<>16db10efd30f27096b27a50f32a403d5<>res://.godot/imported/UI_PAPAN_SKOR_V1.png-4bf0e2e7e2ae09405585fafc10cd30cb.ctex::
+UI_Pause_V1.png::CompressedTexture2D::5358221576376258678::1797519077::1797519106::1::::<><><>0<>0<>0d13b1e208e304b2743211c79f5dddf3<>res://.godot/imported/UI_Pause_V1.png-583e58bfc5c9b40a451e9caad5b224f8.ctex::
+UI_Sounds_V1.png::CompressedTexture2D::3048067974462831847::1797518627::1797518861::1::::<><><>0<>0<>5f1ca72671921790ed6af3d76bb99acb<>res://.godot/imported/UI_Sounds_V1.png-ea5423da4b84e74bd7a46be35b26e41b.ctex::
 UI_Teks Coba Lagi_V1.png::CompressedTexture2D::7359820977215433043::1797279754::1797280020::1::::<><><>0<>0<>6a6a6078e624d5493f4820e802a744b3<>res://.godot/imported/UI_Teks Coba Lagi_V1.png-bbeb712556770cf01decc57a0990ec4d.ctex::
 UI_Teks Level Selesai_V1.png::CompressedTexture2D::3951171913580491090::1797279754::1797280021::1::::<><><>0<>0<>ca206d00ba060b36f98f2dedf9617a1f<>res://.godot/imported/UI_Teks Level Selesai_V1.png-b06f49b5d53ff0be1131118013e223f6.ctex::
 UI_Ulangi_V1.png::CompressedTexture2D::2534004405728919887::1797279754::1797280020::1::::<><><>0<>0<>29dacd94573e3afed657fdc5c7eb1749<>res://.godot/imported/UI_Ulangi_V1.png-cb2289e37f48da98aff4b150fbeb53c5.ctex::
@@ -334,7 +342,7 @@ settings_popup.tscn::PackedScene::2184485469138920827::1797305183::0::1::::<><><
 audio_manager.gd::GDScript::192938224891577158::1797297701::0::1::::<>Node<><>0<>0<><>::
 game_controller.gd::GDScript::7152637019398518908::1797302134::0::1::::<>CanvasLayer<><>0<>0<><>::
 game_manager.gd::GDScript::7182853785227109429::1797297701::0::1::::<>Node<><>0<>0<><>::
-hud.gd::GDScript::3899416839612208475::1797517232::0::1::::<>CanvasLayer<><>0<>0<><>::
+hud.gd::GDScript::3899416839612208475::1797520000::0::1::::<>CanvasLayer<><>0<>0<><>::
 ::res://shaders/::1797303258
 popup_blur.gdshader::Shader::8084748589024813457::1797303225::0::1::::<><><>0<>0<><>::
 popup_blur_material.tres::ShaderMaterial::6424246639568703384::1797303225::0::1::::<><><>0<>0<><>::res://shaders/popup_blur.gdshader

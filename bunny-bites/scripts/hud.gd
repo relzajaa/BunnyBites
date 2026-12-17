@@ -13,7 +13,7 @@ const ICON_LEFT = preload(
 )
 
 const ICON_FORWARD = preload(
-    "res://assets/props/IkonMaju.png"
+    "res://assets/props/IkonAtas.png"
 )
 
 const ICON_RIGHT = preload(
@@ -21,11 +21,19 @@ const ICON_RIGHT = preload(
 )
 
 const ICON_BACKWARD = preload(
-    "res://assets/props/IkonMundur.png"
+    "res://assets/props/IkonBawah.png"
 )
 
-const ICON_LEAF = preload(
-    "res://assets/props/Props_Daun Kecil_V1.png"
+const ICON_PANEL_CONTAINER = preload(
+    "res://assets/props/UI_Panel_Wadah_Perintah.png"
+)
+
+const ICON_SUSUN_BANNER = preload(
+    "res://assets/props/UI_SUSUN_PERINTAH.png"
+)
+
+const ICON_PAUSE = preload(
+    "res://assets/ui/UI_Pause_V1.png"
 )
 
 const ICON_SETTINGS = preload(
@@ -67,7 +75,7 @@ var _displayed_stars: int = 0
 var _displayed_lives: int = 3
 
 var level_label: Label
-var pause_button: Button
+var pause_button: TextureButton
 var settings_button: TextureButton
 var clear_button: Button
 var active_command_index: int = -1
@@ -292,36 +300,18 @@ func build_top_bar() -> void:
 	)
 
 
-	# PAUSE (ikon bundar serasi dengan tombol Settings)
-	pause_button = Button.new()
+	# PAUSE (ikon bundar dari aset UI)
+	pause_button = TextureButton.new()
 	pause_button.name = "BtnPause"
-	pause_button.text = ""
+	pause_button.texture_normal = ICON_PAUSE
+	pause_button.texture_hover = ICON_PAUSE
+	pause_button.texture_pressed = ICON_PAUSE
+	pause_button.ignore_texture_size = true
+	pause_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 	pause_button.position = Vector2(1112, 11)
 	pause_button.size = Vector2(56, 56)
 	pause_button.focus_mode = Control.FOCUS_NONE
 	pause_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	pause_button.add_theme_stylebox_override(
-		"normal",
-		_make_round_style(Color("#FFF5DC"), Color("#75330D"))
-	)
-	pause_button.add_theme_stylebox_override(
-		"hover",
-		_make_round_style(Color("#FFE7B8"), Color("#5C2507"))
-	)
-	pause_button.add_theme_stylebox_override(
-		"pressed",
-		_make_round_style(Color("#F2D29A"), Color("#5C2507"))
-	)
-	var bar_style := StyleBoxFlat.new()
-	bar_style.bg_color = Color("#8C4012")
-	bar_style.set_corner_radius_all(3)
-	for bar_x in [19.0, 31.0]:
-		var bar := Panel.new()
-		bar.position = Vector2(bar_x, 17.0)
-		bar.size = Vector2(6.0, 22.0)
-		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		bar.add_theme_stylebox_override("panel", bar_style)
-		pause_button.add_child(bar)
 	pause_button.pressed.connect(_on_pause_pressed)
 	ui_root.add_child(pause_button)
 
@@ -351,54 +341,39 @@ func _make_round_style(bg_color: Color, border_color: Color) -> StyleBoxFlat:
 # 9. PANEL SUSUN PERINTAH
 # ==========================================
 
+func _create_container_panel(
+	parent: Control,
+	panel_position: Vector2,
+	panel_size: Vector2
+) -> TextureRect:
+	var panel := TextureRect.new()
+	panel.texture = ICON_PANEL_CONTAINER
+	panel.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	panel.stretch_mode = TextureRect.STRETCH_SCALE
+	panel.position = panel_position
+	panel.size = panel_size
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(panel)
+	return panel
+
+
 func build_command_panel() -> void:
 
-	var panel = create_panel(
+	var panel := _create_container_panel(
 		ui_root,
-		Vector2(700, 128),
-		Vector2(260, 472)
+		Vector2(688, 134),
+		Vector2(284, 496)
 	)
 
-	# Dekorasi daun kiri & kanan pada header SUSUN PERINTAH (sesuai mockup Canva)
-	var leaf_left := TextureRect.new()
-	leaf_left.texture = ICON_LEAF
-	leaf_left.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	leaf_left.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	leaf_left.position = Vector2(-18, -14)
-	leaf_left.size = Vector2(46, 38)
-	leaf_left.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(leaf_left)
-
-	var leaf_right := TextureRect.new()
-	leaf_right.texture = ICON_LEAF
-	leaf_right.flip_h = true
-	leaf_right.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	leaf_right.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	leaf_right.position = Vector2(232, -14)
-	leaf_right.size = Vector2(46, 38)
-	leaf_right.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(leaf_right)
-
-	# Banner oranye header SUSUN PERINTAH (sesuai mockup Canva)
-	var header_banner := Panel.new()
-	header_banner.position = Vector2(14, -14)
-	header_banner.size = Vector2(232, 46)
+	# Banner header SUSUN PERINTAH (sudah termasuk daun kiri & kanan)
+	var header_banner := TextureRect.new()
+	header_banner.texture = ICON_SUSUN_BANNER
+	header_banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	header_banner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	header_banner.position = Vector2(-6, -28)
+	header_banner.size = Vector2(296, 64)
 	header_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var banner_style := make_style(Color("#E67422"), Color("#70320B"), 18)
-	banner_style.set_border_width_all(3)
-	header_banner.add_theme_stylebox_override("panel", banner_style)
 	panel.add_child(header_banner)
-
-	var header_label := create_label(
-		header_banner,
-		"SUSUN PERINTAH",
-		Vector2.ZERO,
-		Vector2(232, 46),
-		20
-	)
-	header_label.add_theme_color_override("font_color", Color.WHITE)
-	header_label.add_theme_color_override("font_outline_color", Color("#5C2507"))
-	header_label.add_theme_constant_override("outline_size", 4)
 
 
 	# Membuat 7 slot interaktif
@@ -407,8 +382,8 @@ func build_command_panel() -> void:
 		var slot = Button.new()
 
 		slot.position = Vector2(
-			16,
-			46 + (i * 58)
+			28,
+			56 + (i * 59)
 		)
 
 		slot.size = Vector2(228, 45)
@@ -519,17 +494,17 @@ func create_texture_button(
 
 func build_control_panel() -> void:
 
-	create_panel(
+	_create_container_panel(
 		ui_root,
-		Vector2(980, 128),
-		Vector2(250, 472)
+		Vector2(986, 174),
+		Vector2(268, 408)
 	)
 
 	# MULAI
 	var start_btn := create_texture_button(
 		ICON_START,
-		Vector2(995, 142),
-		Vector2(220, 72),
+		Vector2(1017, 198),
+		Vector2(206, 68),
 		_run_program
 	)
 	start_btn.name = "BtnMulai"
@@ -537,38 +512,38 @@ func build_control_panel() -> void:
 	# KIRI
 	var left_btn := create_texture_button(
 		ICON_LEFT,
-		Vector2(995, 222),
-		Vector2(220, 68),
+		Vector2(1017, 270),
+		Vector2(206, 66),
 		_add_left
 	)
 	left_btn.name = "BtnKiri"
 
-	# MAJU
+	# ATAS
 	var forward_btn := create_texture_button(
 		ICON_FORWARD,
-		Vector2(995, 296),
-		Vector2(220, 68),
+		Vector2(1017, 342),
+		Vector2(206, 66),
 		_add_forward
 	)
 	forward_btn.name = "BtnMaju"
 
-	# KANAN
-	var right_btn := create_texture_button(
-		ICON_RIGHT,
-		Vector2(995, 370),
-		Vector2(220, 68),
-		_add_right
-	)
-	right_btn.name = "BtnKanan"
-
-	# MUNDUR
+	# BAWAH
 	var backward_btn := create_texture_button(
 		ICON_BACKWARD,
-		Vector2(995, 444),
-		Vector2(220, 68),
+		Vector2(1017, 414),
+		Vector2(206, 66),
 		_add_backward
 	)
 	backward_btn.name = "BtnMundur"
+
+	# KANAN
+	var right_btn := create_texture_button(
+		ICON_RIGHT,
+		Vector2(1017, 486),
+		Vector2(206, 66),
+		_add_right
+	)
+	right_btn.name = "BtnKanan"
 
 
 	# KOSONGKAN PERINTAH
@@ -577,8 +552,8 @@ func build_control_panel() -> void:
 
 	clear_button.text = "KOSONGKAN PERINTAH"
 
-	clear_button.position = Vector2(1005, 526)
-	clear_button.size = Vector2(210, 43)
+	clear_button.position = Vector2(1015, 594)
+	clear_button.size = Vector2(210, 40)
 
 	clear_button.add_theme_font_size_override(
 		"font_size",
@@ -712,7 +687,12 @@ func update_command_slots() -> void:
 		var is_active_step := (i == active_command_index)
 
 		if i < commands.size():
-			slot.text = str(i + 1) + ".   " + commands[i]
+			var display_cmd := commands[i]
+			if display_cmd == "MAJU":
+				display_cmd = "ATAS"
+			elif display_cmd == "MUNDUR":
+				display_cmd = "BAWAH"
+			slot.text = str(i + 1) + ".   " + display_cmd
 		else:
 			slot.text = "Letakkan di sini"
 
