@@ -21,7 +21,7 @@
 script = ExtResource("1_ig7tw")
 
 [node name="Tiles" type="Sprite2D" parent="Arena" unique_id=436153592]
-position = Vector2(360, 360)
+position = Vector2(360, 382)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("2_h2yge")
 

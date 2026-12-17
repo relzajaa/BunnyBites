@@ -1,3 +1,4 @@
-res://scenes/settings_popup.tscn
-res://scenes/LevelResultSuccess.tscn
-res://scenes/LevelResultFailed.tscn
+res://assets/props/IkonMulai.png
+res://main.tscn
+res://arena.gd
+res://scripts/hud.gd

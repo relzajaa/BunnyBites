@@ -8,7 +8,7 @@ const GRID_COLUMNS = 5
 const GRID_ROWS = 4
 
 # Titik tengah kotak pertama (kiri atas)
-const GRID_ORIGIN = Vector2(155, 190)
+const GRID_ORIGIN = Vector2(155, 212)
 
 # Jarak antar kotak
 const CELL_STEP = Vector2(105, 105)

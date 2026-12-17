@@ -216,8 +216,8 @@ func build_top_bar() -> void:
 	# LEVEL
 	var level_panel = create_panel(
 		ui_root,
-		Vector2(40, 20),
-		Vector2(105, 55)
+		Vector2(40, 14),
+		Vector2(105, 50)
 	)
 
 	var current_lvl := 1
@@ -228,16 +228,16 @@ func build_top_bar() -> void:
 		level_panel,
 		"Lv. " + str(current_lvl),
 		Vector2.ZERO,
-		Vector2(105, 55),
-		25
+		Vector2(105, 50),
+		24
 	)
 
 
 	# BINTANG
 	var star_panel = create_panel(
 		ui_root,
-		Vector2(155, 20),
-		Vector2(195, 55)
+		Vector2(155, 14),
+		Vector2(195, 50)
 	)
 
 	star_icons.clear()
@@ -246,8 +246,8 @@ func build_top_bar() -> void:
 			star_panel,
 			"★",
 			Vector2(12 + (i * 36), 0),
-			Vector2(36, 55),
-			28
+			Vector2(36, 50),
+			27
 		)
 		star_icon.pivot_offset = star_icon.size * 0.5
 		star_icon.add_theme_color_override("font_color", COLOR_INDICATOR_INACTIVE)
@@ -258,7 +258,7 @@ func build_top_bar() -> void:
 		star_panel,
 		"0/3",
 		Vector2(122, 0),
-		Vector2(64, 55),
+		Vector2(64, 50),
 		22
 	)
 
@@ -266,8 +266,8 @@ func build_top_bar() -> void:
 	# NYAWA
 	var life_panel = create_panel(
 		ui_root,
-		Vector2(360, 20),
-		Vector2(195, 55)
+		Vector2(360, 14),
+		Vector2(195, 50)
 	)
 
 	heart_icons.clear()
@@ -276,8 +276,8 @@ func build_top_bar() -> void:
 			life_panel,
 			"♥",
 			Vector2(12 + (i * 36), 0),
-			Vector2(36, 55),
-			28
+			Vector2(36, 50),
+			27
 		)
 		heart_icon.pivot_offset = heart_icon.size * 0.5
 		heart_icon.add_theme_color_override("font_color", COLOR_HEART_ACTIVE)
@@ -287,7 +287,7 @@ func build_top_bar() -> void:
 		life_panel,
 		"3/3",
 		Vector2(122, 0),
-		Vector2(64, 55),
+		Vector2(64, 50),
 		22
 	)
 
@@ -295,13 +295,11 @@ func build_top_bar() -> void:
 	# PAUSE (ikon bundar serasi dengan tombol Settings)
 	pause_button = Button.new()
 	pause_button.name = "BtnPause"
-	pause_button.text = "||"
-	pause_button.position = Vector2(1112, 20)
+	pause_button.text = ""
+	pause_button.position = Vector2(1112, 11)
 	pause_button.size = Vector2(56, 56)
 	pause_button.focus_mode = Control.FOCUS_NONE
 	pause_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	pause_button.add_theme_font_size_override("font_size", 22)
-	pause_button.add_theme_color_override("font_color", Color("#8C4012"))
 	pause_button.add_theme_stylebox_override(
 		"normal",
 		_make_round_style(Color("#FFF5DC"), Color("#75330D"))
@@ -314,6 +312,16 @@ func build_top_bar() -> void:
 		"pressed",
 		_make_round_style(Color("#F2D29A"), Color("#5C2507"))
 	)
+	var bar_style := StyleBoxFlat.new()
+	bar_style.bg_color = Color("#8C4012")
+	bar_style.set_corner_radius_all(3)
+	for bar_x in [19.0, 31.0]:
+		var bar := Panel.new()
+		bar.position = Vector2(bar_x, 17.0)
+		bar.size = Vector2(6.0, 22.0)
+		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bar.add_theme_stylebox_override("panel", bar_style)
+		pause_button.add_child(bar)
 	pause_button.pressed.connect(_on_pause_pressed)
 	ui_root.add_child(pause_button)
 
@@ -325,7 +333,7 @@ func build_top_bar() -> void:
 	settings_button.texture_pressed = ICON_SETTINGS
 	settings_button.ignore_texture_size = true
 	settings_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-	settings_button.position = Vector2(1176, 17)
+	settings_button.position = Vector2(1176, 8)
 	settings_button.size = Vector2(62, 62)
 	settings_button.focus_mode = Control.FOCUS_NONE
 	settings_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
