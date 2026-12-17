@@ -17,7 +17,6 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-MCPRuntimeServer="*res://addons/godot_mcp_toolkit/runtime/mcp_runtime_server.gd"
 GameManager="*uid://dalos1udsox0x"
 AudioManager="*uid://c0pwuauxeh2e"
 
@@ -27,10 +26,6 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/godot_mcp_toolkit/plugin.cfg")
 
 [physics]
 
