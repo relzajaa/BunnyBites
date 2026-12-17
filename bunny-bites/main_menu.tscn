@@ -71,29 +71,38 @@ stretch_mode = 5
 
 [node name="TopRightButtons" type="HBoxContainer" parent="." unique_id=1297377341]
 layout_mode = 0
-offset_left = 930.0
-offset_top = 12.0
-offset_right = 1262.0
-offset_bottom = 129.0
-theme_override_constants/separation = -10
+offset_left = 1030.0
+offset_top = 18.0
+offset_right = 1258.0
+offset_bottom = 90.0
+theme_override_constants/separation = 6
 
 [node name="BtnMusic" type="TextureButton" parent="TopRightButtons" unique_id=1297377342]
+custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("10_music")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="BtnSound" type="TextureButton" parent="TopRightButtons" unique_id=1297377343]
+custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("11_sound")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="BtnSettings" type="TextureButton" parent="TopRightButtons" unique_id=336875043]
+custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("8_0o4t1")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="SettingsPopup" parent="." unique_id=1794365535 instance=ExtResource("9_dy7ct")]
 layout_mode = 1

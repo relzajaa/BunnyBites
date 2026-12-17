@@ -36,6 +36,7 @@ const MAX_STARS: int = 3
 
 signal lives_changed(current_lives: int, max_lives: int)
 signal stars_changed(collected: int, max_stars: int)
+signal commands_reset_requested
 signal level_won(level_num: int, stars: int, remaining_lives: int)
 signal level_failed(level_num: int, stars: int, remaining_lives: int)
 
@@ -262,7 +263,7 @@ func move_command(command: String) -> void:
 	# Memeriksa wortel
 	if current_cell == carrot_cell:
 
-		complete_level()
+		await complete_level()
 
 		is_executing = false
 		return
@@ -285,40 +286,62 @@ func is_hazard(cell: Vector2i) -> bool:
 # 9. SISTEM PENGURANGAN NYAWA
 # ==========================================
 
+func _emit_game_over() -> void:
+
+	game_over = true
+
+	print("==========================")
+	print("       GAME OVER")
+	print("==========================")
+
+	if not _result_emitted:
+		_result_emitted = true
+		var gm := get_node_or_null("/root/GameManager")
+		if gm and gm.has_method("record_level_failure"):
+			gm.record_level_failure(level_number, collected_stars, lives)
+		level_failed.emit(level_number, collected_stars, lives)
+
+
 func handle_hazard() -> void:
 
-	lives -= 1
-
+	var hit_hole := current_cell in hole_cells
 	var audio := get_node_or_null("/root/AudioManager")
 	if audio and audio.has_method("play_hit"):
 		audio.play_hit()
 
+	if hit_hole:
+		lives = 0
+		if bunny and bunny.has_method("set_expression"):
+			bunny.set_expression("sad")
+		print("")
+		print("KELINCI MASUK LUBANG!")
+		print("Nyawa langsung habis.")
+		show_status()
+		game_over = true
+		await get_tree().create_timer(0.85, false).timeout
+		_emit_game_over()
+		return
+
+	# Masuk kubangan air (biru): nyawa berkurang 1 + ekspresi BunnyConfused
+	lives -= 1
+	if bunny and bunny.has_method("set_expression"):
+		bunny.set_expression("confused")
+
 	print("")
-	print("KELINCI TERKENA RINTANGAN!")
+	print("KELINCI MASUK KUBANGAN AIR!")
 	print("Nyawa berkurang 1.")
 
 	show_status()
 
 	# Jika nyawa habis
 	if lives <= 0:
-
 		game_over = true
-
-		print("==========================")
-		print("       GAME OVER")
-		print("==========================")
-
-		if not _result_emitted:
-			_result_emitted = true
-			var gm := get_node_or_null("/root/GameManager")
-			if gm and gm.has_method("record_level_failure"):
-				gm.record_level_failure(level_number, collected_stars, lives)
-			level_failed.emit(level_number, collected_stars, lives)
-
+		await get_tree().create_timer(0.85, false).timeout
+		_emit_game_over()
 		return
 
-	# Menunggu sebentar sebelum kembali
-	await get_tree().create_timer(0.5, false).timeout
+	# Menunggu sebentar agar ekspresi BunnyConfused terlihat sebelum kembali
+	await get_tree().create_timer(0.65, false).timeout
 
 	# Mengembalikan kelinci ke titik awal
 	var respawn_tween = create_tween()
@@ -338,8 +361,9 @@ func handle_hazard() -> void:
 	current_cell = start_cell
 
 	bunny.set_idle_direction("MAJU")
+	commands_reset_requested.emit()
 
-	print("Kelinci kembali ke posisi awal!")
+	print("Kelinci kembali ke posisi awal & perintah direset!")
 
 	show_status()
 
@@ -392,6 +416,9 @@ func complete_level() -> void:
 
 	level_completed = true
 
+	if bunny and bunny.has_method("set_expression"):
+		bunny.set_expression("happy")
+
 	print("")
 	print("==============================")
 	print("     LEVEL BERHASIL!")
@@ -417,6 +444,8 @@ func complete_level() -> void:
 		print("PENILAIAN: LEVEL SELESAI")
 
 	print("Selamat! Kelinci mendapatkan wortel!")
+
+	await get_tree().create_timer(0.9, false).timeout
 
 	if not _result_emitted:
 		_result_emitted = true

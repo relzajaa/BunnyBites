@@ -4,6 +4,9 @@ extends Node2D
 @onready var back_sprite: Sprite2D = $BackSprite
 @onready var hopping: AnimatedSprite2D = $HoppingAnimation
 @onready var front_sprite: Sprite2D = get_node_or_null("FrontSprite")
+@onready var confused_sprite: Sprite2D = get_node_or_null("ConfusedSprite")
+@onready var happy_sprite: Sprite2D = get_node_or_null("HappySprite")
+@onready var sad_sprite: Sprite2D = get_node_or_null("SadSprite")
 
 # Pengaturan gerakan
 const MOVE_DURATION = 0.75
@@ -27,9 +30,10 @@ func _ready() -> void:
 	back_sprite.position = side_sprite.position
 	hopping.position = side_sprite.position
 
-	if front_sprite:
-		front_sprite.scale = side_sprite.scale
-		front_sprite.position = side_sprite.position
+	for extra_sprite in [front_sprite, confused_sprite, happy_sprite, sad_sprite]:
+		if extra_sprite:
+			extra_sprite.scale = side_sprite.scale
+			extra_sprite.position = side_sprite.position
 
 	set_idle_direction("MAJU")
 
@@ -40,8 +44,26 @@ func _hide_all_sprites() -> void:
 	hopping.visible = false
 	back_sprite.visible = false
 	side_sprite.visible = false
-	if front_sprite:
-		front_sprite.visible = false
+	for extra_sprite in [front_sprite, confused_sprite, happy_sprite, sad_sprite]:
+		if extra_sprite:
+			extra_sprite.visible = false
+
+
+func set_expression(expression_name: String) -> void:
+
+	_hide_all_sprites()
+	match expression_name.to_lower():
+		"confused":
+			if confused_sprite:
+				confused_sprite.visible = true
+		"happy":
+			if happy_sprite:
+				happy_sprite.visible = true
+		"sad":
+			if sad_sprite:
+				sad_sprite.visible = true
+		_:
+			set_idle_direction(last_direction)
 
 
 func _resolve_animation(direction: String) -> String:

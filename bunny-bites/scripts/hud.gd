@@ -61,6 +61,7 @@ var slot_buttons: Array[Button] = []
 var control_buttons: Array[BaseButton] = []
 
 var is_program_running = false
+var _abort_program: bool = false
 
 var arena: Node
 var ui_root: Control
@@ -101,6 +102,8 @@ func _ready() -> void:
 		arena.stars_changed.connect(_on_stars_changed)
 	if arena.has_signal("lives_changed"):
 		arena.lives_changed.connect(_on_lives_changed)
+	if arena.has_signal("commands_reset_requested"):
+		arena.commands_reset_requested.connect(_on_commands_reset_requested)
 
 	_sync_stars(arena.collected_stars, _get_max_stars(), false)
 	_sync_lives(arena.lives, _get_max_lives(), false)
@@ -731,6 +734,7 @@ func _run_program() -> void:
 
 	_play_click()
 	is_program_running = true
+	_abort_program = false
 
 	set_buttons_disabled(true)
 
@@ -740,7 +744,7 @@ func _run_program() -> void:
 
 	for idx in range(commands.size()):
 
-		if arena.game_over or arena.level_completed:
+		if arena.game_over or arena.level_completed or _abort_program:
 			break
 
 		active_command_index = idx
@@ -750,11 +754,15 @@ func _run_program() -> void:
 
 		refresh_status()
 
+		if arena.game_over or arena.level_completed or _abort_program:
+			break
+
 	active_command_index = -1
 	update_command_slots()
 	print("Program selesai!")
 
 	is_program_running = false
+	_abort_program = false
 
 	var finished = (
 		arena.game_over
@@ -784,6 +792,13 @@ func set_buttons_disabled(disabled: bool) -> void:
 # ==========================================
 # 17. MENGHAPUS SEMUA PERINTAH
 # ==========================================
+
+func _on_commands_reset_requested() -> void:
+	_abort_program = true
+	commands.clear()
+	active_command_index = -1
+	update_command_slots()
+
 
 func _clear_commands() -> void:
 
